@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JIZURA Radio — 雨夜听歌电台 (47首定制歌单 & 本地音频/歌词直连)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800;1,900&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-title: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-cjk-serif: 'Noto Serif SC', 'Noto Serif JP', 'Source Han Serif SC', 'Yu Mincho', serif;
+      --font-cjk-sans: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+      --color-title: #F5ECDD;
+      --color-sub: #E2DBD0;
+      --color-artist: #BDB6AA;
+      --color-lyric-jp: #FFFFFF;
+      --color-lyric-cn: #DBD5CA;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #06090e;
+      font-family: var(--font-sans);
+      color: #fff;
+    }
+
+    /* 16:9 画布居中自适应容器 */
+    #viewport {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #020305;
+    }
+
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 56.25vw; /* 16:9 比例 */
+      max-height: 100vh;
+      max-width: 177.78vh;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+      background: #080c12;
+    }
+
+    /* WebGL 雨滴与背景渲染画布 */
+    #glCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* 舞台前景内容层 (固定排版) */
+    #stageOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      align-items: center;
+      padding: 5% 6%;
+    }
+
+    /* 左上角水印与频道路标 */
+    .brand-tag {
+      position: absolute;
+      top: 6%;
+      left: 6%;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 10;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      pointer-events: auto;
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15vw;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      opacity: 0.95;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.85vw;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand-sub {
+      font-size: 0.85vw;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: #e5dfd3;
+      opacity: 0.8;
+      text-transform: uppercase;
+    }
+
+    /* 左侧卡片封面容器 */
+    .cover-pane {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-left: 5%;
+    }
+
+    .cover-card {
+      position: relative;
+      width: 22vw;
+      height: 22vw;
+      max-width: 420px;
+      max-height: 420px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 
+        0 25px 60px -10px rgba(0, 0, 0, 0.85),
+        0 10px 25px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .cover-card:hover {
+      transform: scale(1.02);
+    }
+
+    .cover-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 封面更换悬浮提示层 */
+    .cover-upload-hint {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      color: #fff;
+      font-size: 0.9vw;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .cover-card:hover .cover-upload-hint {
+      opacity: 1;
+    }
+
+    /* 封面高光玻璃反射质感 */
+    .cover-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.3) 100%);
+      pointer-events: none;
+    }
+
+    /* 右侧固定排版核心区 */
+    .info-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 2vw;
+      padding-right: 4vw;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+    }
+
+    /* 主标题: RAINY NIGHT */
+    .main-title {
+      font-family: var(--font-title);
+      font-size: 4.6vw;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      color: var(--color-title);
+      text-transform: uppercase;
+      margin-bottom: 0.8vw;
+      filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.8));
+      pointer-events: auto;
+      cursor: text;
+      outline: none;
+      width: fit-content;
+      border-radius: 6px;
+      padding: 0 6px;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .main-title:hover, .main-title:focus {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    /* 副标题 / 歌单名称: 雨夜歌单 */
+    .playlist-title {
+      font-family: var(--font-sans);
+      font-size: 2.3vw;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--color-sub);
+      margin-bottom: 0.9vw;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.8));
+      pointer-events: auto;
+      cursor: text;
+      outline: none;
+      width: fit-content;
+      border-radius: 6px;
+      padding: 0 6px;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .playlist-title:hover, .playlist-title:focus {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    /* 歌手 / 作曲信息: 美波 */
+    .artist-name {
+      font-family: var(--font-sans);
+      font-size: 1.25vw;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: var(--color-artist);
+      margin-bottom: 2.6vw;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+    }
+
+    /* 动态双语歌词容器 (平滑淡入淡出动效) */
+    .lyrics-box {
+      min-height: 7vw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6vw;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .lyrics-box.fading {
+      opacity: 0.05;
+      transform: translateY(4px);
+    }
+
+    /* 日文原词 / 主歌词 (中日字体统一为优雅宋体/明朝体) */
+    .lyric-line-orig {
+      font-family: var(--font-cjk-serif);
+      font-size: 1.75vw;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--color-lyric-jp);
+      line-height: 1.4;
+      text-shadow: 
+        0 2px 14px rgba(0, 0, 0, 0.9),
+        0 0 25px rgba(255, 255, 255, 0.2);
+    }
+
+    /* 中文翻译 / 副歌词 (与主歌词使用同源字体，字重与透明度自然层级分明) */
+    .lyric-line-trans {
+      font-family: var(--font-cjk-serif);
+      font-size: 1.5vw;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--color-lyric-cn);
+      line-height: 1.4;
+      text-shadow: 
+        0 2px 12px rgba(0, 0, 0, 0.9);
+      opacity: 0.92;
+    }
+
+    /* 播放器微控条 (悬浮居底) */
+    .playback-bar {
+      position: absolute;
+      bottom: 5%;
+      right: 6%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(12, 16, 24, 0.8);
+      backdrop-filter: blur(18px);
+      padding: 8px 18px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      pointer-events: auto;
+      z-index: 20;
+    }
+
+    .playback-btn {
+      background: none;
+      border: none;
+      color: #e5e7eb;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .playback-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .track-badge {
+      font-size: 12px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .track-badge:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    /* 进度条滑块 */
+    .seek-slider {
+      width: 90px;
+      height: 4px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .time-info {
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: rgba(255, 255, 255, 0.7);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 悬浮控制台抽屉 (按 TAB 或点击右上角设置呼出) */
+    #drawerToggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(20, 26, 38, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      transition: all 0.2s ease;
+    }
+
+    #drawerToggle:hover {
+      background: rgba(40, 52, 75, 0.95);
+      transform: scale(1.05);
+    }
+
+    #configDrawer {
+      position: fixed;
+      top: 0;
+      right: -460px;
+      width: 420px;
+      height: 100%;
+      background: rgba(14, 18, 26, 0.95);
+      backdrop-filter: blur(24px);
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 99;
+      box-shadow: -15px 0 50px rgba(0, 0, 0, 0.8);
+      padding: 26px 22px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      color: #e2e8f0;
+    }
+
+    #configDrawer.open {
+      right: 0;
+    }
+
+    .drawer-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #f1f5f9;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+    }
+
+    .drawer-section {
+      margin-bottom: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .drawer-section h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    .form-group input[type="text"],
+    .form-group select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .form-group input[type="text"]:focus,
+    .form-group select:focus {
+      border-color: #60a5fa;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .upload-btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-upload {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-upload:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #fff;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .slider-row span {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .slider-row input[type="range"] {
+      width: 170px;
+      accent-color: #38bdf8;
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-action:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      margin-top: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* 歌单列表弹层面板 */
+    #playlistModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(14px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    #playlistModal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 720px;
+      max-width: 92vw;
+      height: 78vh;
+      background: #0f141d;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .modal-close-btn:hover {
+      color: #fff;
+    }
+
+    .search-row {
+      padding: 12px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .search-row input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .track-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 12px;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .track-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .track-item.active {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .track-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .track-num {
+      font-size: 12px;
+      color: #64748b;
+      width: 24px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-info {
+      min-width: 0;
+    }
+
+    .track-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-audio {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .badge-lrc {
+      display: inline-block;
+      font-size: 10px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .track-artist {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    .track-dur {
+      font-size: 12px;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+      margin-left: 12px;
+    }
+
+    .tip-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #bae6fd;
+      margin-top: 15px;
+    }
+
+    body.zen-mode #drawerToggle,
+    body.zen-mode .playback-bar {
+      opacity: 0;
+      pointer-events: none;
+    }
+  
+    /* =========================================================================
+       🎨 画布自由拖拽排版模式 (Canvas Free Drag & Layout Engine)
+       ========================================================================= */
+    .canvas-toolbar {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(14, 20, 30, 0.88);
+      backdrop-filter: blur(16px);
+      padding: 6px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+      pointer-events: auto;
+      transition: all 0.25s ease;
+    }
+
+    .canvas-toolbar-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .canvas-toolbar-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .canvas-toolbar-btn.active {
+      background: #2563eb !important;
+      border-color: #60a5fa !important;
+      color: #fff !important;
+      box-shadow: 0 0 16px rgba(37, 99, 235, 0.6);
+    }
+
+    .canvas-toolbar-btn.btn-save {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #34d399;
+      color: #fff;
+    }
+    .canvas-toolbar-btn.btn-save:hover {
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.6);
+    }
+
+    /* 自由画布模式激活 */
+    #stage.canvas-free-active #stageOverlay {
+      display: block !important;
+      pointer-events: none;
+    }
+
+    #stage.canvas-free-active .cover-pane,
+    #stage.canvas-free-active .info-pane {
+      display: contents !important;
+    }
+
+    #stage.canvas-free-active .canvas-draggable {
+      position: absolute !important;
+      cursor: grab !important;
+      pointer-events: auto !important;
+      outline: 1.5px dashed rgba(96, 165, 250, 0.45);
+      outline-offset: 4px;
+      transition: outline-color 0.15s, box-shadow 0.15s;
+      z-index: 30;
+      margin: 0 !important;
+    }
+
+    #stage.canvas-free-active .canvas-draggable:hover {
+      outline: 2px dashed #60a5fa;
+      box-shadow: 0 0 18px rgba(96, 165, 250, 0.35);
+    }
+
+    #stage.canvas-free-active .canvas-draggable.dragging {
+      cursor: grabbing !important;
+      outline: 2px solid #38bdf8 !important;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.6) !important;
+      z-index: 1000 !important;
+    }
+
+    /* 浮动坐标指示气泡 */
+    .coord-badge {
+      position: absolute;
+      top: -24px;
+      left: 0;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      font-size: 11px;
+      font-family: monospace;
+      padding: 1px 7px;
+      border-radius: 4px;
+      pointer-events: none;
+      white-space: nowrap;
+      display: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      z-index: 1001;
+    }
+
+    #stage.canvas-free-active .canvas-draggable:hover .coord-badge,
+    #stage.canvas-free-active .canvas-draggable.dragging .coord-badge {
+      display: block;
+    }
+
+    /* 纯净透明通道模式 */
+    #stage.transparent-preview #glCanvas {
+      opacity: 0 !important;
+    }
+
+    #stage.transparent-preview {
+      background-image: 
+        linear-gradient(45deg, #18202c 25%, transparent 25%), 
+        linear-gradient(-45deg, #18202c 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #18202c 75%), 
+        linear-gradient(-45deg, transparent 75%, #18202c 75%) !important;
+      background-size: 28px 28px !important;
+      background-position: 0 0, 0 14px, 14px -14px, -14px 0px !important;
+      background-color: #0d131d !important;
+    }
+
+    #stage.transparent-preview .cover-pane {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* 浮动操作反馈提示 */
+    #layoutToast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid #34d399;
+      color: #34d399;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #layoutToast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+
+</head>
+<body>
+
+<div id="viewport">
+  <div id="stage">
+    <!-- WebGL 雨滴与毛玻璃着色器画布 -->
+    <canvas id="glCanvas"></canvas>
+
+    <!-- 🎨 自由画布排版控制胶囊条 -->
+    <div class="canvas-toolbar" id="canvasToolbar">
+      <button class="canvas-toolbar-btn" id="btnToggleCanvasMode" title="开启/关闭自由画布拖拽模式">
+        <span>🎨 自由画布排版</span>
+      </button>
+      <button class="canvas-toolbar-btn" id="btnToggleTransparent" title="切换透明通道镂空预览">
+        <span>🔳 纯净透明预览</span>
+      </button>
+      <button class="canvas-toolbar-btn" id="btnResetCanvas" title="恢复预设排版">
+        <span>↺ 恢复预设</span>
+      </button>
+      <button class="canvas-toolbar-btn btn-save" id="btnSyncPipeline" title="保存排版并同步至 Python 渲染器">
+        <span>💾 保存排版同步</span>
+      </button>
+    </div>
+
+
+    <!-- 舞台前景排版与歌词层 -->
+    <div id="stageOverlay">
+      <!-- 左侧画中画封面卡片 -->
+      <div class="cover-pane">
+        <div class="cover-card" id="coverCard" title="点击或拖入图片更换封面">
+          <img id="coverImg" src="/assets_radio/cover_crop.png" alt="Album Cover">
+          <div class="cover-upload-hint">
+            <span>📷 点击更换封面</span>
+            <span style="font-size:0.75vw; opacity:0.8;">支持拖入本地图片</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧核心固定排版与动态双语歌词 -->
+      <div class="info-pane">
+        <h1 class="main-title" id="mainTitleText" contenteditable="true" spellcheck="false" title="点击直接修改标题文字（如改为其它英文或电台名）">RAINY NIGHT</h1>
+        <h2 class="playlist-title" id="playlistTitleText" contenteditable="true" spellcheck="false" title="点击直接修改歌单副标题">雨夜歌单</h2>
+        <div class="artist-name" id="artistNameText">美波</div>
+
+        <div class="lyrics-box" id="lyricsBox">
+          <div class="lyric-line-orig" id="lyricOrigText">この街には晴れがこない</div>
+          <div class="lyric-line-trans" id="lyricTransText">这条街道没有晴天</div>
+        </div>
+      </div>
+
+      <!-- 右下角播放控制条 -->
+      <div class="playback-bar" id="playbackBar">
+        <button class="track-badge" id="btnOpenPlaylist" title="打开 47 首歌单列表">📑 47 首歌单</button>
+        <button class="playback-btn" id="btnPrev" title="上一首">⏮</button>
+        <button class="playback-btn" id="btnPlayPause" title="播放/暂停">⏸</button>
+        <button class="playback-btn" id="btnNext" title="下一首">⏭</button>
+        <input type="range" class="seek-slider" id="seekSlider" min="0" max="100" value="0" title="进度调节">
+        <span class="time-info" id="timeInfo">00:00 / 04:35</span>
+        <button class="playback-btn" id="btnRainToggle" title="雨声开关">🌧️</button>
+        <button class="playback-btn" id="btnZen" title="全屏纯净模式 (快捷键: F)">⛶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 隐藏的原声音频播放器与文件选择器 -->
+<audio id="audioPlayer" preload="auto"></audio>
+<input type="file" id="coverFileInput" accept="image/*" style="display:none;">
+<input type="file" id="bgFileInput" accept="image/*" style="display:none;">
+
+<!-- 47首歌曲列表弹层 -->
+<div id="playlistModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>
+        <span>📻 客户定制雨夜歌单 (47 首)</span>
+        <span style="font-size:12px; font-weight:normal; color:#4ade80; margin-left:6px;">(47 首完整原声音频 & LRC歌词 100% 对齐就绪)</span>
+      </h3>
+      <button class="modal-close-btn" id="btnClosePlaylist">✕</button>
+    </div>
+    <div class="search-row">
+      <input type="text" id="playlistSearchInput" placeholder="🔍 搜索歌曲名称或歌手 (例如: 美波, ヨルシカ, RADWIMPS)...">
+    </div>
+    <div class="track-list" id="trackListContainer"></div>
+  </div>
+</div>
+
+<!-- 右上角配置抽屉开关 -->
+<button id="drawerToggle" title="定制与参数配置 (Tab)">⚙</button>
+
+<!-- 悬浮参数配置抽屉 -->
+<div id="configDrawer">
+  <div class="drawer-title">
+    <span>雨夜电台参数定制</span>
+    <span style="font-size:12px; font-weight:normal; color:#94a3b8;">按 Tab 关闭</span>
+  </div>
+
+  <!-- 🖼️ 封面图片自定义 -->
+  <div class="drawer-section">
+    <h4>🖼️ 封面图片自定义 (Cover Card)</h4>
+    <div class="form-group">
+      <label>封面图片链接 (URL)</label>
+      <input type="text" id="inputCoverUrl" placeholder="输入网络图片链接或粘贴本地路径">
+    </div>
+    <div class="upload-btn-row">
+      <button class="btn-upload" id="btnUploadCover">📁 上传本地封面图</button>
+      <button class="btn-upload" id="btnResetCover" style="color:#cbd5e1; border-color:rgba(255,255,255,0.2);">↺ 恢复默认</button>
+    </div>
+  </div>
+
+  <!-- 🌆 背景场景自定义 -->
+  <div class="drawer-section">
+    <h4>🌆 背景场景自定义 (Background Scene)</h4>
+    <div class="form-group">
+      <label>预设雨夜场景</label>
+      <select id="selectBg">
+        <option value="/assets_radio/custom_bg.jpg" selected>用户指定融图背景 (当前背景)</option>
+        <option value="/assets_radio/street_night.jpg">城市夜雨街道 (City Street Light)</option>
+        <option value="/assets_radio/rain_street_landscape.jpg">雨夜霓虹倒影 (Rain Reflections)</option>
+        <option value="/assets_radio/rainy_bg.jpg">深色车窗凝珠 (Rain Bokeh)</option>
+        <option value="/assets_radio/reference_bg.jpg">参考原图夜景 (Urban Rain Underpass)</option>
+      </select>
+    </div>
+    <div class="upload-btn-row">
+      <button class="btn-upload" id="btnUploadBg">📁 上传自定义背景图</button>
+    </div>
+    <div class="slider-row" style="margin-top:12px;">
+      <span>背景暗化度</span>
+      <input type="range" id="sliderDarkness" min="0" max="1" step="0.05" value="0.35">
+    </div>
+    <div class="slider-row">
+      <span>玻璃雾气 / 模糊</span>
+      <input type="range" id="sliderBlur" min="0" max="1" step="0.05" value="0.5">
+    </div>
+  </div>
+
+  <!-- 📝 标题与排版文本定制 -->
+  <div class="drawer-section">
+    <h4>📝 标题与排版文本定制</h4>
+    <div class="form-group">
+      <label>主标题 (英文字体)</label>
+      <input type="text" id="inputMainTitle" value="RAINY NIGHT">
+    </div>
+    <div class="form-group">
+      <label>歌单 / 副标题</label>
+      <input type="text" id="inputPlaylistTitle" value="雨夜歌单">
+    </div>
+    <div class="form-group">
+      <label>歌手 / 制作信息</label>
+      <input type="text" id="inputArtistName" value="美波">
+    </div>
+  </div>
+
+  <!-- 🌧️ 雨滴动力学 WebGL 特效 -->
+  <div class="drawer-section">
+    <h4>🌧️ 雨滴动力学 WebGL 特效</h4>
+    <div class="slider-row">
+      <span>雨滴流速</span>
+      <input type="range" id="sliderRainSpeed" min="0.1" max="2.5" step="0.1" value="0.9">
+    </div>
+    <div class="slider-row">
+      <span>水滴密度</span>
+      <input type="range" id="sliderRainDensity" min="0.2" max="2.5" step="0.1" value="1.0">
+    </div>
+    <div class="slider-row">
+      <span>折射畸变强度</span>
+      <input type="range" id="sliderRefraction" min="0.0" max="0.5" step="0.02" value="0.22">
+    </div>
+  </div>
+
+  <!-- 🔊 雨夜氛围音效 (Web Audio) -->
+  <div class="drawer-section">
+    <h4>🔊 雨夜氛围音效 (Web Audio)</h4>
+    <div class="slider-row">
+      <span>歌曲音量</span>
+      <input type="range" id="sliderMusicVol" min="0" max="1" step="0.05" value="0.85">
+    </div>
+    <div class="slider-row">
+      <span>雨声白噪音</span>
+      <input type="range" id="sliderRainVol" min="0" max="1" step="0.05" value="0.4">
+    </div>
+    <div class="slider-row">
+      <span>远雷轰鸣频率</span>
+      <input type="range" id="sliderThunderVol" min="0" max="1" step="0.05" value="0.25">
+    </div>
+  </div>
+
+  <!-- 🚀 47首全歌单压制管线 -->
+  <div class="drawer-section">
+    <h4>🚀 客户全歌单 (3小时36分) 压制流水线</h4>
+    <button class="btn-action" id="btnOpenPlaylist2">📋 打开 47 首歌曲选曲列表</button>
+    <button class="btn-action btn-secondary" id="btnExportFullPipeline">⚡ 查看 FFmpeg 极速硬件加速压制指令</button>
+    <div class="tip-box">
+      <strong>全歌单压制方案：</strong><br>
+      生成 15~30s 无缝循环雨滴底板 + 47 首歌曲无缝拼接混入雨声 + ASS 矢量字幕，调用显卡 NVENC 压制，3.5小时长视频仅需 10~15 分钟即可导出！
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. WebGL 雨夜玻璃雨滴着色器引擎 (Rain on Glass Shader Engine)
+// =========================================================================
+const canvas = document.getElementById('glCanvas');
+const gl = canvas.getContext('webgl', { alpha: false, depth: false, antialias: true });
+
+if (!gl) {
+  alert('您的浏览器未启用 WebGL 硬件加速！');
+}
+
+const vsSource = `
+  attribute vec2 a_position;
+  varying vec2 v_uv;
+  void main() {
+    v_uv = (a_position + 1.0) * 0.5;
+    gl_Position = vec4(a_position, 0.0, 1.0);
+  }
+`;
+
+const fsSource = `
+  precision highp float;
+  varying vec2 v_uv;
+
+  uniform sampler2D u_bg;
+  uniform vec2 u_resolution;
+  uniform float u_time;
+  uniform float u_speed;
+  uniform float u_density;
+  uniform float u_refraction;
+  uniform float u_darkness;
+  uniform float u_blur;
+
+  vec2 N22(vec2 p) {
+    vec3 a = fract(p.xyx * vec3(123.34, 234.34, 345.65));
+    a += dot(a, a + 34.45);
+    return fract(vec2(a.x * a.y, a.y * a.z));
+  }
+
+  vec3 RainLayer(vec2 UV, float t) {
+    vec2 aspect = vec2(2.0, 1.0);
+    vec2 uv = UV * u_density * 3.5 * aspect;
+    uv.y += t * 0.25;
+    vec2 gv = fract(uv) - 0.5;
+    vec2 id = floor(uv);
+
+    vec2 n = N22(id);
+    t += n.x * 6.283185;
+
+    float w = UV.y * 20.0;
+    float x = (n.x - 0.5) * 0.8;
+    x += (0.4 - abs(x)) * sin(3.0 * w) * pow(sin(w), 6.0) * 0.45;
+    float y = -sin(t + sin(t + sin(t) * 0.55)) * 0.45;
+    y -= (gv.x - x) * (gv.x - x);
+
+    vec2 dropPos = (gv - vec2(x, y)) / aspect;
+    float d = length(dropPos);
+
+    float mainDrop = smoothstep(0.06, 0.03, d);
+
+    vec2 trailPos = (gv - vec2(x, t * 0.25)) / aspect;
+    trailPos.y = (fract(trailPos.y * 8.0) - 0.5) / 8.0;
+    float trailDist = length(trailPos);
+    float trail = smoothstep(0.025, 0.01, trailDist);
+    float trailAlpha = smoothstep(-0.05, 0.05, dropPos.y);
+    trail *= trailAlpha * smoothstep(0.5, y, gv.y);
+
+    vec2 staticUV = UV * u_density * 12.0 * aspect;
+    vec2 staticGV = fract(staticUV) - 0.5;
+    vec2 staticID = floor(staticUV);
+    vec2 sn = N22(staticID);
+    float staticDist = length(staticGV - (sn - 0.5) * 0.7);
+    float staticDrop = smoothstep(0.045, 0.01, staticDist) * step(0.4, sn.x);
+
+    vec2 dropNorm = vec2(0.0);
+    if (d < 0.065) {
+      dropNorm = dropPos / 0.065;
+    } else if (trailDist < 0.03 && trailAlpha > 0.0) {
+      dropNorm = trailPos / 0.03;
+    } else if (staticDist < 0.05 && sn.x > 0.4) {
+      dropNorm = (staticGV - (sn - 0.5) * 0.7) / 0.05;
+    }
+
+    float totalDrop = max(mainDrop, max(trail * 0.8, staticDrop * 0.75));
+    return vec3(dropNorm, totalDrop);
+  }
+
+  void main() {
+    vec2 uv = v_uv;
+    float t = u_time * u_speed;
+
+    vec3 rain1 = RainLayer(uv, t);
+    vec3 rain2 = RainLayer(uv * 1.45 + 0.35, t * 1.25);
+
+    vec2 distortion = (rain1.xy * 0.65 + rain2.xy * 0.35) * u_refraction;
+
+    vec2 sampleUV = uv - distortion;
+    sampleUV = clamp(sampleUV, 0.005, 0.995);
+
+    vec4 col = texture2D(u_bg, sampleUV);
+    
+    if (u_blur > 0.05) {
+      float blurRadius = u_blur * 0.004;
+      vec4 blurCol = vec4(0.0);
+      blurCol += texture2D(u_bg, sampleUV + vec2( blurRadius,  blurRadius));
+      blurCol += texture2D(u_bg, sampleUV + vec2(-blurRadius,  blurRadius));
+      blurCol += texture2D(u_bg, sampleUV + vec2( blurRadius, -blurRadius));
+      blurCol += texture2D(u_bg, sampleUV + vec2(-blurRadius, -blurRadius));
+      blurCol *= 0.25;
+      
+      float dropClear = clamp(rain1.z + rain2.z, 0.0, 1.0);
+      col = mix(blurCol, col, dropClear * 0.85);
+    }
+
+    float highlight = max(0.0, dot(normalize(vec3(rain1.xy + rain2.xy * 0.5, 1.0)), normalize(vec3(-0.3, 0.6, 0.7))));
+    highlight = pow(highlight, 24.0) * (rain1.z + rain2.z);
+    col.rgb += vec3(highlight * 0.45);
+
+    col.rgb *= (1.0 - u_darkness * 0.75);
+
+    vec2 vigUV = uv * (1.0 - uv.yx);
+    float vig = vigUV.x * vigUV.y * 15.0;
+    vig = clamp(pow(vig, 0.25), 0.0, 1.0);
+    col.rgb *= mix(0.65, 1.0, vig);
+
+    gl_FragColor = col;
+  }
+`;
+
+function createShader(gl, type, source) {
+  const shader = gl.createShader(type);
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    console.error('Shader compile failed:', gl.getShaderInfoLog(shader));
+    gl.deleteShader(shader);
+    return null;
+  }
+  return shader;
+}
+
+const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+const program = gl.createProgram();
+gl.attachShader(program, vertexShader);
+gl.attachShader(program, fragmentShader);
+gl.linkProgram(program);
+
+const positionBuffer = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+  -1, -1,  1, -1, -1,  1,
+  -1,  1,  1, -1,  1,  1,
+]), gl.STATIC_DRAW);
+
+const posAttrib = gl.getAttribLocation(program, 'a_position');
+const uBgLoc = gl.getUniformLocation(program, 'u_bg');
+const uResLoc = gl.getUniformLocation(program, 'u_resolution');
+const uTimeLoc = gl.getUniformLocation(program, 'u_time');
+const uSpeedLoc = gl.getUniformLocation(program, 'u_speed');
+const uDensityLoc = gl.getUniformLocation(program, 'u_density');
+const uRefractionLoc = gl.getUniformLocation(program, 'u_refraction');
+const uDarknessLoc = gl.getUniformLocation(program, 'u_darkness');
+const uBlurLoc = gl.getUniformLocation(program, 'u_blur');
+
+const bgTexture = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, bgTexture);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([12, 18, 28, 255]));
+
+function loadTexture(source) {
+  if (typeof source === 'string') {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => applyTextureImage(img);
+    img.src = source;
+  } else if (source instanceof HTMLImageElement || source instanceof Image) {
+    applyTextureImage(source);
+  }
+}
+
+function applyTextureImage(img) {
+  gl.bindTexture(gl.TEXTURE_2D, bgTexture);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+}
+
+loadTexture('/assets_radio/custom_bg.jpg');
+
+function resizeCanvas() {
+  const stage = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.floor(stage.clientWidth * dpr);
+  const h = Math.floor(stage.clientHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+    gl.viewport(0, 0, w, h);
+  }
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// =========================================================================
+// 2. Web Audio API 沉浸式下雨白噪音生成器
+// =========================================================================
+let audioCtx = null;
+let rainGainNode = null;
+let thunderGainNode = null;
+let isRainMuted = false;
+
+function initRainAudio() {
+  if (audioCtx) return;
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  audioCtx = new AudioContext();
+
+  const bufferSize = audioCtx.sampleRate * 2;
+  const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const output = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    output[i] = Math.random() * 2 - 1;
+  }
+
+  const whiteNoise = audioCtx.createBufferSource();
+  whiteNoise.buffer = noiseBuffer;
+  whiteNoise.loop = true;
+
+  const lowPass = audioCtx.createBiquadFilter();
+  lowPass.type = 'lowpass';
+  lowPass.frequency.setValueAtTime(800, audioCtx.currentTime);
+
+  const bandPass = audioCtx.createBiquadFilter();
+  bandPass.type = 'bandpass';
+  bandPass.frequency.setValueAtTime(1400, audioCtx.currentTime);
+  bandPass.Q.setValueAtTime(1.5, audioCtx.currentTime);
+
+  rainGainNode = audioCtx.createGain();
+  const initialVol = parseFloat(document.getElementById('sliderRainVol').value);
+  rainGainNode.gain.setValueAtTime(initialVol, audioCtx.currentTime);
+
+  whiteNoise.connect(lowPass);
+  lowPass.connect(bandPass);
+  bandPass.connect(rainGainNode);
+  rainGainNode.connect(audioCtx.destination);
+  whiteNoise.start();
+
+  initThunderSynth();
+}
+
+function initThunderSynth() {
+  thunderGainNode = audioCtx.createGain();
+  const initialVol = parseFloat(document.getElementById('sliderThunderVol').value);
+  thunderGainNode.gain.setValueAtTime(initialVol * 0.5, audioCtx.currentTime);
+  thunderGainNode.connect(audioCtx.destination);
+
+  function triggerThunder() {
+    if (!audioCtx || isRainMuted) return;
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(55, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + 3.0);
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.01, audioCtx.currentTime);
+    g.gain.linearRampToValueAtTime(0.6 * parseFloat(document.getElementById('sliderThunderVol').value), audioCtx.currentTime + 0.8);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 4.5);
+
+    osc.connect(g);
+    g.connect(thunderGainNode);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 4.6);
+
+    const nextTime = 20000 + Math.random() * 20000;
+    setTimeout(triggerThunder, nextTime);
+  }
+
+  setTimeout(triggerThunder, 8000);
+}
+
+window.addEventListener('click', () => {
+  if (!audioCtx) initRainAudio();
+  else if (audioCtx.state === 'suspended') audioCtx.resume();
+}, { once: true });
+
+// =========================================================================
+// 3. 客户定制 47 首歌单与真实音频/LRC直连驱动
+// =========================================================================
+let playlist = [];
+let currentTrackIndex = 11; // 默认选中第12首《この街に晴れはこない》
+let currentLyricIndex = -1;
+let playbackTime = 0;
+let isPlaying = true;
+let isRealAudio = false;
+
+const audioPlayer = document.getElementById('audioPlayer');
+const lyricsBox = document.getElementById('lyricsBox');
+const lyricOrigText = document.getElementById('lyricOrigText');
+const lyricTransText = document.getElementById('lyricTransText');
+const timeInfo = document.getElementById('timeInfo');
+const seekSlider = document.getElementById('seekSlider');
+const btnPlayPause = document.getElementById('btnPlayPause');
+
+// 专属名曲经典中文译词匹配 (优先渲染真实中文翻译)
+const songTranslations = {
+  "この街に晴れはこない": {
+    "この街には晴れがこない": "这条街道没有晴天",
+    "ああ プラスチックボイスに敬礼": "啊 向这假声般的歌唱致敬",
+    "この街はどこかポーカーフェイス": "这座城市总是一副不露声色的扑克脸",
+    "まだ君が泣くには": "若你现在便要哭泣",
+    "少しここは冷えるから": "这里未免有些过于清冷",
+    "同じ温度を探すよ": "去寻觅那能够相融的温存吧",
+    "結局のところ": "归根结底",
+    "野良たちどこにもいられないや": "流浪之人终究无处容身",
+    "この夜を越えるには": "若要跨越漫长此夜",
+    "荷物が多すぎて": "背负的行囊未免太过沉重",
+    "この街がもし晴れたならと": "若这街道有朝一日终于放晴",
+    "野良ら 夢の中夢を見る": "流浪的人便在幻梦之中再续清梦",
+    "そして野良らは": "而那群流浪的人",
+    "孤独と知る": "方才懂得了名为孤独之物"
+  },
+  "アメヲマツ、": {
+    "雨を待つ、君の傘を奪って": "等待着雨，夺走了属于你的雨伞",
+    "濡れる体も気にしないでさ": "毫不在意渐渐被雨水打湿的身体",
+    "泥だらけの靴を笑い飛ばして": "放声大笑着满是泥泞的双鞋",
+    "世界を全部洗い流してほしいんだ": "只愿这场雨将整个世界清洗一空"
+  },
+  "花に亡霊": {
+    "もう忘れてしまったかな": "你是否已经将这一切彻底遗忘",
+    "夏の匂いがした日々のこと": "那些弥漫着盛夏香气的往昔岁月",
+    "言葉が喉に引っかかったままで": "未说出口的话语依旧堵在喉咙深处",
+    "花咲く木の下で君を待っていた": "在繁花盛放的树荫下静静等候着你"
+  }
+};
+
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+}
+
+// 歌词平滑切换
+function updateLyricDisplay(item, track) {
+  if (!item) return;
+  let rawText = item.text || item.jp || '';
+  
+  // 过滤歌曲信息行 (如 '词：', '曲：', '歌名 - 歌手')
+  const isCreditLine = rawText.includes(' - ') || rawText.startsWith('词：') || rawText.startsWith('曲：') || rawText.startsWith('编曲：');
+  if (isCreditLine) {
+    if (track.title === 'この街に晴れはこない') {
+      rawText = 'この街には晴れがこない';
+    } else {
+      rawText = track.title;
+    }
+  }
+
+  // 查找是否有精准匹配的中文翻译
+  const transMap = songTranslations[track.title] || {};
+  let trans = transMap[rawText] || item.cn || '';
+
+  if (track.title === 'この街に晴れはこない' && rawText === 'この街には晴れがこない') {
+    trans = '这条街道没有晴天';
+  }
+
+  // 如果歌词包含双语斜杠则自动拆分
+  if (!trans && rawText.includes('/')) {
+    const parts = rawText.split('/');
+    lyricOrigText.textContent = parts[0].trim();
+    lyricTransText.textContent = parts[1].trim();
+  } else {
+    lyricsBox.classList.add('fading');
+    setTimeout(() => {
+      lyricOrigText.textContent = rawText;
+      lyricTransText.textContent = trans || '';
+      lyricsBox.classList.remove('fading');
+    }, 180);
+  }
+}
+
+// 同步歌词主循环
+function syncLyricsAtTime(currT, track) {
+  if (!track || !track.lyrics || track.lyrics.length === 0) return;
+  const list = track.lyrics;
+  let activeIdx = 0;
+  for (let i = list.length - 1; i >= 0; i--) {
+    if (currT >= list[i].t) {
+      activeIdx = i;
+      break;
+    }
+  }
+  if (activeIdx !== currentLyricIndex) {
+    currentLyricIndex = activeIdx;
+    updateLyricDisplay(list[activeIdx], track);
+  }
+}
+
+// 监听原生 Audio 进度
+audioPlayer.addEventListener('timeupdate', () => {
+  if (!isRealAudio) return;
+  playbackTime = audioPlayer.currentTime;
+  const dur = audioPlayer.duration || playlist[currentTrackIndex].duration || 1;
+  seekSlider.value = (playbackTime / dur) * 100;
+  timeInfo.textContent = `${formatTime(playbackTime)} / ${formatTime(dur)}`;
+  syncLyricsAtTime(playbackTime, playlist[currentTrackIndex]);
+});
+
+audioPlayer.addEventListener('ended', () => {
+  // 自动播放下一首
+  currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+  loadTrack(currentTrackIndex);
+});
+
+// 模拟时钟 (当未下载音频时平滑步进)
+setInterval(() => {
+  if (!isPlaying || isRealAudio || playlist.length === 0) return;
+  const track = playlist[currentTrackIndex];
+  const maxTime = track.duration || 275;
+  playbackTime += 0.5;
+  if (playbackTime > maxTime) playbackTime = 0;
+
+  seekSlider.value = (playbackTime / maxTime) * 100;
+  timeInfo.textContent = `${formatTime(playbackTime)} / ${track.durationStr || formatTime(maxTime)}`;
+  syncLyricsAtTime(playbackTime, track);
+}, 500);
+
+// 滑块跳转
+seekSlider.addEventListener('input', (e) => {
+  const percent = parseFloat(e.target.value) / 100;
+  const track = playlist[currentTrackIndex];
+  const dur = (isRealAudio && audioPlayer.duration) ? audioPlayer.duration : (track.duration || 275);
+  playbackTime = percent * dur;
+  if (isRealAudio) {
+    audioPlayer.currentTime = playbackTime;
+  }
+  timeInfo.textContent = `${formatTime(playbackTime)} / ${formatTime(dur)}`;
+  syncLyricsAtTime(playbackTime, track);
+});
+
+// 加载全量歌单数据 (从本地生成文件)
+fetch('/assets_radio/playlist_full.json')
+  .then(res => res.json())
+  .then(data => {
+    playlist = data;
+    renderPlaylistModal(playlist);
+    loadTrack(currentTrackIndex);
+  })
+  .catch(err => {
+    console.error('Failed to load playlist_full.json:', err);
+  });
+
+function loadTrack(index) {
+  if (!playlist[index]) return;
+  currentTrackIndex = index;
+  const track = playlist[index];
+
+  // 保持用户自定义电台大标题（如 NAOSONGLIST），不被切歌重置
+  const activeMainTitle = (document.getElementById('mainTitleText').textContent.trim()) || 'NAOSONGLIST';
+  document.getElementById('mainTitleText').textContent = activeMainTitle;
+  document.getElementById('inputMainTitle').value = activeMainTitle;
+
+  document.getElementById('playlistTitleText').textContent = track.title;
+  document.getElementById('artistNameText').textContent = track.artist;
+  document.getElementById('inputPlaylistTitle').value = track.title;
+  document.getElementById('inputArtistName').value = track.artist;
+
+  const audioIcon = track.hasAudio ? '🔊' : '📝';
+  document.getElementById('btnOpenPlaylist').innerHTML = `${audioIcon} [${track.index}/47] ${track.title}`;
+
+  playbackTime = 0;
+  currentLyricIndex = -1;
+  seekSlider.value = 0;
+
+  if (track.hasAudio && track.audioUrl) {
+    isRealAudio = true;
+    audioPlayer.src = track.audioUrl;
+    audioPlayer.volume = parseFloat(document.getElementById('sliderMusicVol').value);
+    if (isPlaying) {
+      audioPlayer.play().catch(e => console.log('Autoplay deferred:', e));
+    }
+  } else {
+    isRealAudio = false;
+    audioPlayer.pause();
+    audioPlayer.removeAttribute('src');
+  }
+
+  // 首句歌词更新
+  if (track.lyrics && track.lyrics.length > 0) {
+    updateLyricDisplay(track.lyrics[0], track);
+  }
+
+  // 高亮列表中项
+  document.querySelectorAll('.track-item').forEach((el, i) => {
+    el.classList.toggle('active', i === index);
+  });
+}
+
+function renderPlaylistModal(tracks) {
+  const container = document.getElementById('trackListContainer');
+  container.innerHTML = '';
+  tracks.forEach((t, i) => {
+    const item = document.createElement('div');
+    item.className = `track-item ${i === currentTrackIndex ? 'active' : ''}`;
+    const audioBadge = t.hasAudio ? `<span class="badge-audio">🔊 M4A 音频</span>` : `<span class="badge-lrc">📝 歌词</span>`;
+    item.innerHTML = `
+      <div class="track-item-left">
+        <span class="track-num">${String(t.index).padStart(2, '0')}</span>
+        <div class="track-info">
+          <div class="track-title">
+            <span>${t.title}</span>
+            ${audioBadge}
+          </div>
+          <div class="track-artist">${t.artist} · ${t.album || '单曲'}</div>
+        </div>
+      </div>
+      <div class="track-dur">${t.durationStr}</div>
+    `;
+    item.addEventListener('click', () => {
+      loadTrack(i);
+      closePlaylistModal();
+    });
+    container.appendChild(item);
+  });
+}
+
+document.getElementById('playlistSearchInput').addEventListener('input', (e) => {
+  const kw = e.target.value.toLowerCase().trim();
+  const items = document.querySelectorAll('.track-item');
+  playlist.forEach((t, i) => {
+    const match = t.title.toLowerCase().includes(kw) || t.artist.toLowerCase().includes(kw);
+    if (items[i]) items[i].style.display = match ? 'flex' : 'none';
+  });
+});
+
+const playlistModal = document.getElementById('playlistModal');
+function openPlaylistModal() { playlistModal.classList.add('open'); }
+function closePlaylistModal() { playlistModal.classList.remove('open'); }
+
+document.getElementById('btnOpenPlaylist').addEventListener('click', openPlaylistModal);
+document.getElementById('btnOpenPlaylist2').addEventListener('click', openPlaylistModal);
+document.getElementById('btnClosePlaylist').addEventListener('click', closePlaylistModal);
+playlistModal.addEventListener('click', (e) => {
+  if (e.target === playlistModal) closePlaylistModal();
+});
+
+// =========================================================================
+// 4. 实时动画渲染主循环 (WebGL Animation Loop)
+// =========================================================================
+let startTime = performance.now();
+
+function render() {
+  const now = performance.now();
+  const elapsed = (now - startTime) * 0.001;
+
+  gl.useProgram(program);
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+  gl.enableVertexAttribArray(posAttrib);
+  gl.vertexAttribPointer(posAttrib, 2, gl.FLOAT, false, 0, 0);
+
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, bgTexture);
+  gl.uniform1i(uBgLoc, 0);
+
+  gl.uniform2f(uResLoc, canvas.width, canvas.height);
+  gl.uniform1f(uTimeLoc, elapsed);
+  gl.uniform1f(uSpeedLoc, parseFloat(document.getElementById('sliderRainSpeed').value));
+  gl.uniform1f(uDensityLoc, parseFloat(document.getElementById('sliderRainDensity').value));
+  gl.uniform1f(uRefractionLoc, parseFloat(document.getElementById('sliderRefraction').value));
+  gl.uniform1f(uDarknessLoc, parseFloat(document.getElementById('sliderDarkness').value));
+  gl.uniform1f(uBlurLoc, parseFloat(document.getElementById('sliderBlur').value));
+
+  gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+  requestAnimationFrame(render);
+}
+
+requestAnimationFrame(render);
+
+// =========================================================================
+// 5. 图像自定义控制引擎 (Cover & Background Customizer)
+// =========================================================================
+const coverImg = document.getElementById('coverImg');
+const coverCard = document.getElementById('coverCard');
+const coverFileInput = document.getElementById('coverFileInput');
+const bgFileInput = document.getElementById('bgFileInput');
+
+coverCard.addEventListener('click', () => { coverFileInput.click(); });
+coverFileInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = (evt) => { coverImg.src = evt.target.result; };
+    reader.readAsDataURL(file);
+  }
+});
+
+document.getElementById('btnUploadCover').addEventListener('click', () => { coverFileInput.click(); });
+document.getElementById('inputCoverUrl').addEventListener('change', (e) => {
+  if (e.target.value.trim()) coverImg.src = e.target.value.trim();
+});
+document.getElementById('btnResetCover').addEventListener('click', () => {
+  coverImg.src = '/assets_radio/cover_crop.png';
+  document.getElementById('inputCoverUrl').value = '';
+});
+
+document.getElementById('btnUploadBg').addEventListener('click', () => { bgFileInput.click(); });
+bgFileInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      const img = new Image();
+      img.onload = () => applyTextureImage(img);
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+const stage = document.getElementById('stage');
+stage.addEventListener('dragover', (e) => e.preventDefault());
+stage.addEventListener('drop', (e) => {
+  e.preventDefault();
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) {
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      const rect = coverCard.getBoundingClientRect();
+      if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+        coverImg.src = evt.target.result;
+      } else {
+        const img = new Image();
+        img.onload = () => applyTextureImage(img);
+        img.src = evt.target.result;
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+document.getElementById('selectBg').addEventListener('change', (e) => {
+  loadTexture(e.target.value);
+});
+
+// =========================================================================
+// 6. 参数抽屉、播放控制与全屏纯净模式
+// =========================================================================
+const drawerToggle = document.getElementById('drawerToggle');
+const configDrawer = document.getElementById('configDrawer');
+
+drawerToggle.addEventListener('click', () => { configDrawer.classList.toggle('open'); });
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    configDrawer.classList.toggle('open');
+  } else if (e.key === 'f' || e.key === 'F') {
+    toggleZenMode();
+  }
+});
+
+function toggleZenMode() {
+  document.body.classList.toggle('zen-mode');
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+document.getElementById('btnZen').addEventListener('click', toggleZenMode);
+
+btnPlayPause.addEventListener('click', () => {
+  isPlaying = !isPlaying;
+  btnPlayPause.textContent = isPlaying ? '⏸' : '▶';
+  if (isRealAudio) {
+    if (isPlaying) audioPlayer.play();
+    else audioPlayer.pause();
+  }
+});
+
+const btnRainToggle = document.getElementById('btnRainToggle');
+btnRainToggle.addEventListener('click', () => {
+  if (!audioCtx) initRainAudio();
+  isRainMuted = !isRainMuted;
+  if (rainGainNode) {
+    const vol = isRainMuted ? 0 : parseFloat(document.getElementById('sliderRainVol').value);
+    rainGainNode.gain.setValueAtTime(vol, audioCtx.currentTime);
+  }
+  btnRainToggle.style.opacity = isRainMuted ? '0.4' : '1.0';
+});
+
+document.getElementById('sliderRainVol').addEventListener('input', (e) => {
+  if (rainGainNode && !isRainMuted) {
+    rainGainNode.gain.setValueAtTime(parseFloat(e.target.value), audioCtx.currentTime);
+  }
+});
+
+document.getElementById('sliderMusicVol').addEventListener('input', (e) => {
+  audioPlayer.volume = parseFloat(e.target.value);
+});
+
+// 文本实时响应 (双向同步：抽屉面板输入框 与 画面直接点击输入)
+const mainTitleEl = document.getElementById('mainTitleText');
+const playlistTitleEl = document.getElementById('playlistTitleText');
+const inputMainTitleEl = document.getElementById('inputMainTitle');
+const inputPlaylistTitleEl = document.getElementById('inputPlaylistTitle');
+
+inputMainTitleEl.addEventListener('input', (e) => {
+  mainTitleEl.textContent = e.target.value;
+});
+inputPlaylistTitleEl.addEventListener('input', (e) => {
+  playlistTitleEl.textContent = e.target.value;
+});
+document.getElementById('inputArtistName').addEventListener('input', (e) => {
+  document.getElementById('artistNameText').textContent = e.target.value;
+});
+
+// 屏幕点击直接修改并回填抽屉
+mainTitleEl.addEventListener('input', () => {
+  inputMainTitleEl.value = mainTitleEl.textContent;
+});
+mainTitleEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); mainTitleEl.blur(); }
+});
+playlistTitleEl.addEventListener('input', () => {
+  inputPlaylistTitleEl.value = playlistTitleEl.textContent;
+});
+playlistTitleEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); playlistTitleEl.blur(); }
+});
+
+// 切歌联动
+document.getElementById('btnNext').addEventListener('click', () => {
+  if (playlist.length > 0) {
+    currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+    loadTrack(currentTrackIndex);
+  }
+});
+document.getElementById('btnPrev').addEventListener('click', () => {
+  if (playlist.length > 0) {
+    currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+    loadTrack(currentTrackIndex);
+  }
+});
+
+// 渲染管线说明弹窗
+document.getElementById('btnExportFullPipeline').addEventListener('click', () => {
+  alert(
+`【JIZURA Radio 47首全歌单 (3小时36分) 极速压制管线架构】
+
+1. 背景雨滴层: 
+   前端渲染一段 15秒 1080P/60fps 无缝循环 MP4 (bg_loop.mp4，约 40MB)。
+
+2. 歌单音频与雨声混音: 
+   Python 服务从 D:\\点歌\\output\\蚯蚓歌单 读取歌曲文件，通过 FFmpeg concat 协议进行无缝串接，并持续混入下雨环境音 (rain_loop.mp3)。
+
+3. 全局动态字幕层: 
+   将 47 首歌曲的起止时间点和已下载的全部 LRC 歌词一键导出为单个 ASS 矢量字幕 (full_lyrics.ass)，配置平滑淡入淡出 \\fad(500,500)。
+
+4. 显卡硬件加速极速合成:
+   ffmpeg -stream_loop -1 -i bg_loop.mp4 \\
+          -i playlist_47_tracks_mixed.mp3 \\
+          -vf "ass=full_lyrics.ass" \\
+          -c:v h264_nvenc -b:v 8M -pix_fmt yuv420p \\
+          -c:a aac -b:a 320k -shortest \\
+          -y full_rainy_radio_3h36m.mp4
+
+⚡ 性能：在 Nvidia 显卡硬件加速下，3 小时 36 分钟的长视频只需 10~15 分钟即可压制交付！`
+  );
+});
+
+// 自动化录制无缝循环雨景底板 (供 FFmpeg 高速压制)
+function initAutoRecord() {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.has('record_bg')) {
+    const durationSec = parseFloat(urlParams.get('record_bg')) || 12;
+    console.log(`准备录制 ${durationSec} 秒雨景底板...`);
+    setTimeout(() => {
+      startCanvasRecording(durationSec);
+    }, 1500);
+  }
+}
+
+if (document.readyState === 'complete') {
+  initAutoRecord();
+} else {
+  window.addEventListener('load', initAutoRecord);
+}
+
+function startCanvasRecording(sec) {
+  if (window.__isRecording) return;
+  window.__isRecording = true;
+  console.log(`[录制启动] 正在录制 ${sec} 秒 1080P/60FPS Canvas 流...`);
+  // 确保尺寸为 1920x1080 极高品质
+  canvas.width = 1920;
+  canvas.height = 1080;
+  gl.viewport(0, 0, 1920, 1080);
+  
+  const stream = canvas.captureStream(60);
+  let mimeType = 'video/webm;codecs=vp9';
+  if (!MediaRecorder.isTypeSupported(mimeType)) {
+    mimeType = 'video/webm';
+  }
+  const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 16000000 });
+  const chunks = [];
+  recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+  recorder.onstop = async () => {
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    console.log('底板录制完成，体积:', blob.size, '字节，正在上传保存...');
+    await fetch('/api/save_bg_loop', { method: 'POST', body: blob });
+    window.__recordDone = true;
+    document.title = 'RECORD_DONE';
+    console.log('底板保存成功！');
+  };
+  recorder.start(500);
+  setTimeout(() => recorder.stop(), sec * 1000);
+}
+</script>
+<script>
+
+// =========================================================================
+// 🎨 画布自由拖拽排版交互引擎 (Canvas Free Drag & Sync Engine)
+// =========================================================================
+(function() {
+  const stage = document.getElementById('stage');
+  const btnToggleCanvasMode = document.getElementById('btnToggleCanvasMode');
+  const btnToggleTransparent = document.getElementById('btnToggleTransparent');
+  const btnResetCanvas = document.getElementById('btnResetCanvas');
+  const btnSyncPipeline = document.getElementById('btnSyncPipeline');
+
+  const mainTitle = document.getElementById('mainTitleText');
+  const playlistTitle = document.getElementById('playlistTitleText');
+  const artistName = document.getElementById('artistNameText');
+  const lyricsBox = document.getElementById('lyricsBox');
+  const coverCard = document.getElementById('coverCard');
+
+  const draggableElements = [
+    { el: coverCard, key: 'cover_card', defaultX: 147, defaultY: 219 },
+    { el: mainTitle, key: 'main_title', defaultX: 860, defaultY: 260 },
+    { el: playlistTitle, key: 'song_title', defaultX: 860, defaultY: 410 },
+    { el: artistName, key: 'artist_name', defaultX: 860, defaultY: 490 },
+    { el: lyricsBox, key: 'lyrics', defaultX: 860, defaultY: 600 }
+  ];
+
+  // 为每个图元打上 draggable 标识与坐标 Badge
+  draggableElements.forEach(item => {
+    item.el.classList.add('canvas-draggable');
+    const badge = document.createElement('span');
+    badge.className = 'coord-badge';
+    badge.textContent = `X: ${item.defaultX}, Y: ${item.defaultY}`;
+    item.el.appendChild(badge);
+    item.badge = badge;
+  });
+
+  // 创建 Toast 提示节点
+  const toast = document.createElement('div');
+  toast.id = 'layoutToast';
+  document.body.appendChild(toast);
+
+  function showToast(msg, duration = 3000) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), duration);
+  }
+
+  let isCanvasMode = false;
+  let isTransparentMode = false;
+  let currentLayout = {};
+
+  // 切换自由排版模式
+  btnToggleCanvasMode.addEventListener('click', () => {
+    isCanvasMode = !isCanvasMode;
+    stage.classList.toggle('canvas-free-active', isCanvasMode);
+    btnToggleCanvasMode.classList.toggle('active', isCanvasMode);
+    if (isCanvasMode) {
+      applyLayoutToDOM(currentLayout);
+      showToast('🎨 自由画布排版模式已启动：现在可以直接按住任意文字或封面自由拖拽！');
+    } else {
+      showToast('已退出自由排版拖拽');
+    }
+  });
+
+  // 切换透明通道预览
+  btnToggleTransparent.addEventListener('click', () => {
+    isTransparentMode = !isTransparentMode;
+    stage.classList.toggle('transparent-preview', isTransparentMode);
+    btnToggleTransparent.classList.toggle('active', isTransparentMode);
+    showToast(isTransparentMode ? '🔳 已切换至纯净透明通道预览模式（背景与封面已镂空）' : '已恢复雨夜背景预览');
+  });
+
+  // 恢复预设排版
+  btnResetCanvas.addEventListener('click', () => {
+    currentLayout = {};
+    draggableElements.forEach(item => {
+      item.x = item.defaultX;
+      item.y = item.defaultY;
+      applyItemPosition(item, item.defaultX, item.defaultY);
+    });
+    localStorage.removeItem('jizura_custom_layout');
+    showToast('↺ 已重置为标准黄金比例排版');
+  });
+
+  // 保存排版并同步至渲染管线
+  btnSyncPipeline.addEventListener('click', async () => {
+    const payload = {
+      canvas: { width: 1920, height: 1080 },
+      main_title: { x: currentLayout.main_title?.x || 860, y: currentLayout.main_title?.y || 260 },
+      song_title: { x: currentLayout.song_title?.x || 860, y: currentLayout.song_title?.y || 410 },
+      artist_name: { x: currentLayout.artist_name?.x || 860, y: currentLayout.artist_name?.y || 490 },
+      lyrics: { x: currentLayout.lyrics?.x || 860, y: currentLayout.lyrics?.y || 600 },
+      cover_card: { x: currentLayout.cover_card?.x || 147, y: currentLayout.cover_card?.y || 219 }
+    };
+
+    localStorage.setItem('jizura_custom_layout', JSON.stringify(payload));
+
+    try {
+      const resp = await fetch('/api/save_layout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload, null, 2)
+      });
+      const res = await resp.json();
+      if (res.ok) {
+        showToast('🎉 排版配置已同步至 typography_layout.json！Python 渲染器已即时生效！');
+      } else {
+        showToast('⚠️ 同步失败，已保存在本地缓存');
+      }
+    } catch (e) {
+      showToast('⚠️ 本地离线保存成功！');
+    }
+  });
+
+  // 拖拽逻辑实现
+  let activeDrag = null;
+
+  draggableElements.forEach(item => {
+    item.el.addEventListener('mousedown', (e) => {
+      if (!isCanvasMode) return;
+      if (e.target.isContentEditable && e.detail > 1) return; // 允许双击编辑文字
+
+      e.preventDefault();
+      const stageRect = stage.getBoundingClientRect();
+      const elRect = item.el.getBoundingClientRect();
+
+      activeDrag = {
+        item: item,
+        offsetX: e.clientX - elRect.left,
+        offsetY: e.clientY - elRect.top,
+        stageRect: stageRect
+      };
+      item.el.classList.add('dragging');
+    });
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!activeDrag || !isCanvasMode) return;
+    const { item, offsetX, offsetY, stageRect } = activeDrag;
+
+    let left = e.clientX - stageRect.left - offsetX;
+    let top = e.clientY - stageRect.top - offsetY;
+
+    // 限制在舞台内部
+    left = Math.max(0, Math.min(stageRect.width - item.el.offsetWidth, left));
+    top = Math.max(0, Math.min(stageRect.height - item.el.offsetHeight, top));
+
+    // 计算对应的 1920x1080 虚拟排版坐标
+    const virtX = Math.round((left / stageRect.width) * 1920);
+    const virtY = Math.round((top / stageRect.height) * 1080);
+
+    applyItemPosition(item, virtX, virtY);
+
+    if (!currentLayout[item.key]) currentLayout[item.key] = {};
+    currentLayout[item.key].x = virtX;
+    currentLayout[item.key].y = virtY;
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (activeDrag) {
+      activeDrag.item.el.classList.remove('dragging');
+      activeDrag = null;
+    }
+  });
+
+  function applyItemPosition(item, virtX, virtY) {
+    const pctLeft = (virtX / 1920) * 100;
+    const pctTop = (virtY / 1080) * 100;
+    item.el.style.left = `${pctLeft}%`;
+    item.el.style.top = `${pctTop}%`;
+    if (item.badge) {
+      item.badge.textContent = `X: ${virtX}, Y: ${virtY}`;
+    }
+  }
+
+  function applyLayoutToDOM(layout) {
+    if (!layout) return;
+    draggableElements.forEach(item => {
+      const saved = layout[item.key];
+      const vx = (saved && saved.x !== undefined) ? saved.x : item.defaultX;
+      const vy = (saved && saved.y !== undefined) ? saved.y : item.defaultY;
+      applyItemPosition(item, vx, vy);
+    });
+  }
+
+  // 初始化加载已保存的排版 (优先远程 API，其次 localStorage)
+  fetch('/api/layout')
+    .then(r => r.json())
+    .then(data => {
+      if (data && data.main_title) {
+        currentLayout = data;
+        applyLayoutToDOM(currentLayout);
+      } else {
+        const local = localStorage.getItem('jizura_custom_layout');
+        if (local) {
+          try {
+            currentLayout = JSON.parse(local);
+            applyLayoutToDOM(currentLayout);
+          } catch (e) {}
+        }
+      }
+    })
+    .catch(() => {
+      const local = localStorage.getItem('jizura_custom_layout');
+      if (local) {
+        try {
+          currentLayout = JSON.parse(local);
+          applyLayoutToDOM(currentLayout);
+        } catch (e) {}
+      }
+    });
+
+})();
+
+</script>
+</body>
+</html>

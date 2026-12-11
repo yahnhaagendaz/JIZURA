@@ -228,7 +228,22 @@ J.resolveStyle = (project) => {
     });
   }
   const fo = project.fonts || {};
-  for (const role of ['display', 'serif', 'body']) if (fo[role] && J.FONTS[fo[role]]) st.fonts[role] = [fo[role]];
+  for (const role of ['display', 'serif', 'body', 'mono']) if (fo[role] && J.FONTS[fo[role]]) st.fonts[role] = [fo[role]];
+  // Strict Unified Font Contract (固定统一字体)
+  const fixed = project.fixedFont || fo.fixed || fo.unified;
+  if (fixed && J.FONTS[fixed]) {
+    st.fixedFont = fixed;
+    st.fonts.display = [fixed];
+    st.fonts.serif = [fixed];
+    st.fonts.body = [fixed];
+    st.fonts.mono = [fixed];
+    if (st.fonts_zh) {
+      st.fonts_zh.display = [fixed];
+      st.fonts_zh.serif = [fixed];
+      st.fonts_zh.body = [fixed];
+      st.fonts_zh.mono = [fixed];
+    }
+  }
   return st;
 };
 function pickDefined(o, keys) { const r = {}; for (const k of keys) if (o[k]) r[k] = o[k]; return r; }

@@ -3,6 +3,7 @@ scratch_screenshot*.png
 *.mp3
 *.mp4
 *.wav
+*.m4a
 *.log
 dev/www/
 
@@ -10,6 +11,8 @@ dev/www/
 projects/
 preview_*/
 _archive_*/
+assets_radio/
+media_qiu/
 *.json.bak
 
 # Python

@@ -41,9 +41,17 @@ J.FONTS = {
   zcool_kuaile:    { label: '站酷快乐体 (SC Display)',  family: '"ZCOOL KuaiLe"', weight: 400, kind: 'display', lang: 'sc', tags: ['zcool', 'kuaile', '站酷', '快乐体', '可爱', '卡通', '圆润', '简中'], fb: CN_SANS_FB },
   zcool_xiaowei:   { label: '站酷小薇体 (SC Serif)',    family: '"ZCOOL XiaoWei"', weight: 400, kind: 'mincho', lang: 'sc', tags: ['zcool', 'xiaowei', '站酷', '小薇体', '文艺', '手绘', '宋体', '简中'], fb: CN_SERIF_FB },
   zcool_qingke:    { label: '站酷庆科黄油体 (SC)',      family: '"ZCOOL QingKe HuangYou"', weight: 400, kind: 'display', lang: 'sc', tags: ['zcool', 'qingke', 'huangyou', '站酷', '庆科', '黄油体', '复古', '圆角', '简中'], fb: CN_SANS_FB },
+  smiley_sans:     { label: '得意黑 Smiley Sans (SC)',  family: '"Smiley Sans"', weight: 400, kind: 'display', lang: 'sc', tags: ['smiley', 'sans', '得意黑', '斜体', '动感', '海报', '简中'], fb: CN_SANS_FB },
+  lxgw_zhisong:    { label: '霞鹜新致宋 (SC Serif)',    family: '"LXGW Neo ZhiSong"', weight: 400, kind: 'mincho', lang: 'sc', tags: ['lxgw', 'zhisong', '霞鹜', '新致宋', '宋体', '衬线', '温柔', '日系', '简中'], fb: CN_SERIF_FB },
   mashanzheng:     { label: '马善政毛笔楷书 (SC Brush)',family: '"Ma Shan Zheng"', weight: 400, kind: 'brush', lang: 'sc', tags: ['mashanzheng', 'brush', 'calligraphy', '马善政', '毛笔', '楷书', '国风', '古风', '简中'], fb: CN_SERIF_FB },
   longcang:        { label: '龙藏行草体 (SC Brush)',    family: '"Long Cang"', weight: 400, kind: 'brush', lang: 'sc', tags: ['longcang', 'brush', 'calligraphy', '龙藏', '行草', '草书', '毛笔', '狂放', '国风', '简中'], fb: CN_SERIF_FB },
 };
+
+// Aliases for user convenience and unified font contracts
+J.FONTS.noto_serif_jp = J.FONTS.mincho;
+J.FONTS.noto_serif_sc = J.FONTS.sc_serif_bold;
+J.FONTS.shippori_mincho = J.FONTS.mincho;
+J.FONTS.simsun = J.FONTS.sc_serif_med;
 J.GOOGLE_FONTS_URL = 'https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@300;500;700;900&family=Noto+Serif+JP:wght@300;500;700&family=Zen+Kaku+Gothic+New:wght@900&family=Zen+Old+Mincho:wght@900&family=Kaisei+Tokumin:wght@800&family=M+PLUS+Rounded+1c:wght@800&family=Mochiy+Pop+One&family=DotGothic16&family=Yuji+Syuku&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@300;500;700;900&family=Noto+Serif+SC:wght@300;500;700;900&family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&family=Long+Cang&display=swap';
 
 /* font searching & filtering helper */

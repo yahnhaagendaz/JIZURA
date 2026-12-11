@@ -233,6 +233,24 @@ class JizuraRequestHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(json.dumps({'error': 'Audio file missing', 'projectId': pid}).encode('utf-8'))
                 return
 
+        elif clean_path == '/api/layout':
+            layout_file = os.path.join(ROOT, 'assets_radio', 'typography_layout.json')
+            if os.path.exists(layout_file):
+                with open(layout_file, 'rb') as f:
+                    data = f.read()
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.send_header('Content-Length', str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+            else:
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.send_header('Content-Length', '2')
+                self.end_headers()
+                self.wfile.write(b'{}')
+            return
+
         return super().do_GET()
 
     def do_POST(self):
@@ -247,7 +265,32 @@ class JizuraRequestHandler(http.server.SimpleHTTPRequestHandler):
         length = int(self.headers.get('Content-Length', 0))
         body = self.rfile.read(length) if length > 0 else b''
 
-        if clean_path == '/api/active':
+        if clean_path == '/api/save_layout':
+            layout_file = os.path.join(ROOT, 'assets_radio', 'typography_layout.json')
+            with open(layout_file, 'wb') as f:
+                f.write(body)
+            root_layout = os.path.join(os.path.abspath(os.path.join(ROOT, '..')), 'typography_layout.json')
+            try:
+                shutil.copy2(layout_file, root_layout)
+            except Exception:
+                pass
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(b'{"ok": true, "message": "Typography layout saved successfully"}')
+            return
+
+        elif clean_path == '/api/save_bg_loop':
+            save_path = os.path.join(ROOT, 'assets_radio', 'bg_loop.webm')
+            with open(save_path, 'wb') as f:
+                f.write(body)
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(b'{"ok": true}')
+            return
+
+        elif clean_path == '/api/active':
             new_id = qs.get('id', [None])[0]
             if not new_id and body:
                 try:

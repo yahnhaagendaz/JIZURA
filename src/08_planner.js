@@ -670,8 +670,9 @@ J.designSize = (aspect) => {
   return [1920, 1080];
 };
 J.outputSize = (project) => {
-  const [W, H] = J.designSize(project.aspect);
-  const k = (project.res || 1080) / Math.min(W, H);
+  const [W, H] = J.designSize(project ? project.aspect : '16:9');
+  const targetRes = parseInt(project && project.res, 10) || 1080;
+  const k = targetRes / Math.min(W, H);
   return [Math.round(W * k / 2) * 2, Math.round(H * k / 2) * 2];
 };
 })();

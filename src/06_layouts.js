@@ -119,7 +119,11 @@ J.splitLines = (text, maxPer) => {
 };
 
 const glyphCount = t => [...t.replace(/\s/g, '')].length;
-const fontsOf = (st, roles) => { const f = roles.flatMap(r => st.fonts[r] || []).filter(k => J.FONTS[k]); return f.length ? f : (st.fonts.display || ['gothic_black']); };
+const fontsOf = (st, roles) => {
+  if (st && st.fixedFont && J.FONTS[st.fixedFont]) return [st.fixedFont];
+  const f = roles.flatMap(r => (st && st.fonts && st.fonts[r]) || []).filter(k => J.FONTS[k]);
+  return f.length ? f : (st && st.fonts && st.fonts.display) || ['gothic_black'];
+};
 J.glyphCount = glyphCount; J.fontsOf = fontsOf; J.unionBB = unionBB;
 J.centerBB = (env, bb) => bb || { x0: env.W * 0.35, x1: env.W * 0.65, y0: env.H * 0.4, y1: env.H * 0.6, cx: env.W / 2, cy: env.H / 2, boxes: [] };
 

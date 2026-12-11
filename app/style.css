@@ -1,3 +1,7 @@
+@font-face { font-family: "ZCOOL QingKe HuangYou"; src: url("fonts/ZCOOLQingKeHuangYou.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Smiley Sans"; src: url("fonts/SmileySans-Oblique.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "LXGW Neo ZhiSong"; src: url("fonts/LXGWNeoZhiSong.ttf") format("truetype"); font-display: swap; }
+
 :root {
   color-scheme: dark;
   --ink: #0c0c0e;

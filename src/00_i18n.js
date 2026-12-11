@@ -872,6 +872,462 @@ J.TECH_NAMES = {
     "tape": {
       "zh": "封箱胶带印贴",
       "ja": "テープ"
+    },
+    "magazine": {
+      "zh": "杂志跨页",
+      "ja": "杂志跨页"
+    },
+    "headlineDeck": {
+      "zh": "标题与导言",
+      "ja": "标题与导言"
+    },
+    "contents": {
+      "zh": "目录",
+      "ja": "目录"
+    },
+    "footnote": {
+      "zh": "注脚",
+      "ja": "注脚"
+    },
+    "proofread": {
+      "zh": "校样",
+      "ja": "校样"
+    },
+    "numbered": {
+      "zh": "编号",
+      "ja": "编号"
+    },
+    "poster": {
+      "zh": "海报",
+      "ja": "海报"
+    },
+    "swissGrid": {
+      "zh": "瑞士网格",
+      "ja": "瑞士网格"
+    },
+    "dictionary": {
+      "zh": "辞典",
+      "ja": "辞典"
+    },
+    "ema": {
+      "zh": "绘马",
+      "ja": "绘马"
+    },
+    "ransom": {
+      "zh": "剪报字",
+      "ja": "剪报字"
+    },
+    "newspaper": {
+      "zh": "报纸",
+      "ja": "报纸"
+    },
+    "vinyl": {
+      "zh": "黑胶唱片",
+      "ja": "黑胶唱片"
+    },
+    "cassette": {
+      "zh": "卡带",
+      "ja": "卡带"
+    },
+    "bookSpine": {
+      "zh": "书背",
+      "ja": "书背"
+    },
+    "polaroid": {
+      "zh": "拍立得",
+      "ja": "拍立得"
+    },
+    "stampSheet": {
+      "zh": "邮票版张",
+      "ja": "邮票版张"
+    },
+    "postcard": {
+      "zh": "明信片",
+      "ja": "明信片"
+    },
+    "letterPaper": {
+      "zh": "信纸",
+      "ja": "信纸"
+    },
+    "calendar": {
+      "zh": "月历",
+      "ja": "月历"
+    },
+    "chochin": {
+      "zh": "灯笼",
+      "ja": "灯笼"
+    },
+    "routeMap": {
+      "zh": "路线图",
+      "ja": "路线图"
+    },
+    "stationSign": {
+      "zh": "站名牌",
+      "ja": "站名牌"
+    },
+    "noren": {
+      "zh": "暖帘",
+      "ja": "暖帘"
+    },
+    "tanzaku": {
+      "zh": "短签",
+      "ja": "短签"
+    },
+    "omikuji": {
+      "zh": "御神签",
+      "ja": "御神签"
+    },
+    "kakejiku": {
+      "zh": "挂轴",
+      "ja": "挂轴"
+    },
+    "shoji": {
+      "zh": "障子",
+      "ja": "障子"
+    },
+    "clapper": {
+      "zh": "场记板",
+      "ja": "场记板"
+    },
+    "warningLabel": {
+      "zh": "警告标签",
+      "ja": "警告标签"
+    },
+    "priceTag": {
+      "zh": "价格标签",
+      "ja": "价格标签"
+    },
+    "nameTag": {
+      "zh": "名牌",
+      "ja": "名牌"
+    },
+    "stickyNotes": {
+      "zh": "便利贴",
+      "ja": "便利贴"
+    },
+    "karuta": {
+      "zh": "歌牌",
+      "ja": "歌牌"
+    },
+    "cube": {
+      "zh": "立方体",
+      "ja": "立方体"
+    },
+    "cylinder": {
+      "zh": "圆柱",
+      "ja": "圆柱"
+    },
+    "flipCards": {
+      "zh": "翻卡",
+      "ja": "翻卡"
+    },
+    "accordion": {
+      "zh": "风琴折",
+      "ja": "风琴折"
+    },
+    "flag": {
+      "zh": "飘扬的旗",
+      "ja": "飘扬的旗"
+    },
+    "ribbon": {
+      "zh": "缎带",
+      "ja": "缎带"
+    },
+    "pendulum": {
+      "zh": "钟摆",
+      "ja": "钟摆"
+    },
+    "pile": {
+      "zh": "文字堆",
+      "ja": "文字堆"
+    },
+    "blocks": {
+      "zh": "积木",
+      "ja": "积木"
+    },
+    "balloons": {
+      "zh": "文字气球",
+      "ja": "文字气球"
+    },
+    "magnets": {
+      "zh": "磁铁",
+      "ja": "磁铁"
+    },
+    "tiles": {
+      "zh": "文字磁砖",
+      "ja": "文字磁砖"
+    },
+    "bulbs": {
+      "zh": "灯泡招牌",
+      "ja": "灯泡招牌"
+    },
+    "ledScroll": {
+      "zh": "电子跑马灯",
+      "ja": "电子跑马灯"
+    },
+    "billboard": {
+      "zh": "广告牌",
+      "ja": "广告牌"
+    },
+    "crowdBubbles": {
+      "zh": "对话框群",
+      "ja": "对话框群"
+    },
+    "crossword": {
+      "zh": "填字游戏",
+      "ja": "填字游戏"
+    },
+    "wordSearch": {
+      "zh": "找字游戏",
+      "ja": "找字游戏"
+    },
+    "puzzle": {
+      "zh": "拼图",
+      "ja": "拼图"
+    },
+    "shadowPlay": {
+      "zh": "皮影戏",
+      "ja": "皮影戏"
+    },
+    "kaleido": {
+      "zh": "万花筒",
+      "ja": "万花筒"
+    },
+    "dominoes": {
+      "zh": "骨牌",
+      "ja": "骨牌"
+    },
+    "burst": {
+      "zh": "爆炸",
+      "ja": "爆炸"
+    },
+    "fisheye": {
+      "zh": "鱼眼镜头",
+      "ja": "鱼眼镜头"
+    },
+    "wall": {
+      "zh": "墙面透视",
+      "ja": "墙面透视"
+    },
+    "origami": {
+      "zh": "折纸",
+      "ja": "折纸"
+    },
+    "zipper": {
+      "zh": "拉链",
+      "ja": "拉链"
+    },
+    "sliceStack": {
+      "zh": "切片堆叠",
+      "ja": "切片堆叠"
+    },
+    "glitchGrid": {
+      "zh": "故障网格",
+      "ja": "故障网格"
+    },
+    "mosaicTiles": {
+      "zh": "磁砖拼画",
+      "ja": "磁砖拼画"
+    },
+    "maskReveal": {
+      "zh": "文字窗",
+      "ja": "文字窗"
+    },
+    "contour": {
+      "zh": "等高线",
+      "ja": "等高线"
+    },
+    "halftoneBig": {
+      "zh": "网点巨字",
+      "ja": "网点巨字"
+    },
+    "stencil": {
+      "zh": "镂空模板",
+      "ja": "镂空模板"
+    },
+    "title": {
+      "zh": "标题",
+      "ja": "标题"
+    },
+    "interlude": {
+      "zh": "间奏",
+      "ja": "间奏"
+    },
+    "hrFlashlight": {
+      "zh": "Flashlight",
+      "ja": "Flashlight"
+    },
+    "hrDoorGap": {
+      "zh": "Door Gap",
+      "ja": "Door Gap"
+    },
+    "hrWallScrawl": {
+      "zh": "Wall Scrawl",
+      "ja": "Wall Scrawl"
+    },
+    "hrCctv": {
+      "zh": "CCTV Monitor",
+      "ja": "CCTV Monitor"
+    },
+    "hrOuija": {
+      "zh": "Spirit Board",
+      "ja": "Spirit Board"
+    },
+    "hrMissing": {
+      "zh": "Missing Poster",
+      "ja": "Missing Poster"
+    },
+    "hrWrongOne": {
+      "zh": "The Wrong Glyph",
+      "ja": "The Wrong Glyph"
+    },
+    "hrRisingDark": {
+      "zh": "Out of the Dark",
+      "ja": "Out of the Dark"
+    },
+    "hrRedacted": {
+      "zh": "Redacted File",
+      "ja": "Redacted File"
+    },
+    "hrStaticTv": {
+      "zh": "Static TV",
+      "ja": "Static TV"
+    },
+    "hrSpiritPhoto": {
+      "zh": "Spirit Photo",
+      "ja": "Spirit Photo"
+    },
+    "hrWrongShadow": {
+      "zh": "Wrong Shadow",
+      "ja": "Wrong Shadow"
+    },
+    "tyKeySplit": {
+      "zh": "Key Glyph Split",
+      "ja": "Key Glyph Split"
+    },
+    "tyCropGiant": {
+      "zh": "Cropped Giant",
+      "ja": "Cropped Giant"
+    },
+    "tyCross": {
+      "zh": "Cross Setting",
+      "ja": "Cross Setting"
+    },
+    "tyBandHide": {
+      "zh": "Band Cover",
+      "ja": "Band Cover"
+    },
+    "tyRuby": {
+      "zh": "Ruby Notes",
+      "ja": "Ruby Notes"
+    },
+    "tyBaseline": {
+      "zh": "Ruled Lines",
+      "ja": "Ruled Lines"
+    },
+    "tyScaleSteps": {
+      "zh": "Size Crescendo",
+      "ja": "Size Crescendo"
+    },
+    "tyJustify": {
+      "zh": "Justified Stack",
+      "ja": "Justified Stack"
+    },
+    "tyIndexTable": {
+      "zh": "Glyph Table",
+      "ja": "Glyph Table"
+    },
+    "tySplitType": {
+      "zh": "Split Type",
+      "ja": "Split Type"
+    },
+    "tyErode": {
+      "zh": "Eroding Repeat",
+      "ja": "Eroding Repeat"
+    },
+    "tyVRuler": {
+      "zh": "Vertical Scale",
+      "ja": "Vertical Scale"
+    },
+    "tyFullTrack": {
+      "zh": "Full-Width Tracking",
+      "ja": "Full-Width Tracking"
+    },
+    "tyStatCount": {
+      "zh": "Glyph Count",
+      "ja": "Glyph Count"
+    },
+    "tyMargin": {
+      "zh": "White Space",
+      "ja": "White Space"
+    },
+    "tyRotBlock": {
+      "zh": "Rotated Block",
+      "ja": "Rotated Block"
+    },
+    "tySquare": {
+      "zh": "Square Setting",
+      "ja": "Square Setting"
+    },
+    "tyLineFocus": {
+      "zh": "Line Highlight",
+      "ja": "Line Highlight"
+    },
+    "knSlamStack": {
+      "zh": "Slam Stack",
+      "ja": "Slam Stack"
+    },
+    "knQuarterTurn": {
+      "zh": "Quarter Turn",
+      "ja": "Quarter Turn"
+    },
+    "knSwapCenter": {
+      "zh": "Word Swap",
+      "ja": "Word Swap"
+    },
+    "knZoomDive": {
+      "zh": "Dive Into Letter",
+      "ja": "Dive Into Letter"
+    },
+    "knFlowSnap": {
+      "zh": "Flow and Snap",
+      "ja": "Flow and Snap"
+    },
+    "knSeesaw": {
+      "zh": "Seesaw",
+      "ja": "Seesaw"
+    },
+    "knTypeSlam": {
+      "zh": "Type then Slam",
+      "ja": "Type then Slam"
+    },
+    "knRhythmCuts": {
+      "zh": "Word Jump Cuts",
+      "ja": "Word Jump Cuts"
+    },
+    "knPathRide": {
+      "zh": "Loop Track",
+      "ja": "Loop Track"
+    },
+    "knGearWords": {
+      "zh": "Gears",
+      "ja": "Gears"
+    },
+    "knCollide": {
+      "zh": "Head-on Crash",
+      "ja": "Head-on Crash"
+    },
+    "knTumble": {
+      "zh": "Tumbling Boxes",
+      "ja": "Tumbling Boxes"
+    },
+    "knReflow": {
+      "zh": "Vertical to Line",
+      "ja": "Vertical to Line"
+    },
+    "knPadGrid": {
+      "zh": "Drum Pads",
+      "ja": "Drum Pads"
     }
   },
   "enter": {
@@ -1086,6 +1542,294 @@ J.TECH_NAMES = {
     "stamp": {
       "zh": "印章重力砸落盖章",
       "ja": "スタンプ"
+    },
+    "springIn": {
+      "zh": "弹簧",
+      "ja": "弹簧"
+    },
+    "pendulum": {
+      "zh": "钟摆",
+      "ja": "钟摆"
+    },
+    "rollIn": {
+      "zh": "滚入",
+      "ja": "滚入"
+    },
+    "slingshot": {
+      "zh": "弹弓",
+      "ja": "弹弓"
+    },
+    "rockSettle": {
+      "zh": "摇晃着地",
+      "ja": "摇晃着地"
+    },
+    "bounceBall": {
+      "zh": "弹跳球",
+      "ja": "弹跳球"
+    },
+    "snapRail": {
+      "zh": "吸附对齐",
+      "ja": "吸附对齐"
+    },
+    "fanOpen": {
+      "zh": "扇子展开",
+      "ja": "扇子展开"
+    },
+    "cylinder": {
+      "zh": "圆柱旋转",
+      "ja": "圆柱旋转"
+    },
+    "shuffle": {
+      "zh": "洗牌",
+      "ja": "洗牌"
+    },
+    "stopMotion": {
+      "zh": "定格动画",
+      "ja": "定格动画"
+    },
+    "ripple": {
+      "zh": "涟漪",
+      "ja": "涟漪"
+    },
+    "zipper": {
+      "zh": "拉链",
+      "ja": "拉链"
+    },
+    "zoomAlt": {
+      "zh": "交错缩放",
+      "ja": "交错缩放"
+    },
+    "tiltUp": {
+      "zh": "站起",
+      "ja": "站起"
+    },
+    "stickerPeel": {
+      "zh": "贴上贴纸",
+      "ja": "贴上贴纸"
+    },
+    "crumple": {
+      "zh": "揉皱还原",
+      "ja": "揉皱还原"
+    },
+    "noteUnfold": {
+      "zh": "展开信纸",
+      "ja": "展开信纸"
+    },
+    "tornJoin": {
+      "zh": "撕纸拼合",
+      "ja": "撕纸拼合"
+    },
+    "splitFlap": {
+      "zh": "翻牌",
+      "ja": "翻牌"
+    },
+    "overexpose": {
+      "zh": "过曝",
+      "ja": "过曝"
+    },
+    "glint": {
+      "zh": "反光一闪",
+      "ja": "反光一闪"
+    },
+    "loupe": {
+      "zh": "放大镜",
+      "ja": "放大镜"
+    },
+    "filmFeed": {
+      "zh": "胶片滚动",
+      "ja": "胶片滚动"
+    },
+    "backlight": {
+      "zh": "逆光",
+      "ja": "逆光"
+    },
+    "lightLeak": {
+      "zh": "漏光",
+      "ja": "漏光"
+    },
+    "heatHaze": {
+      "zh": "热浪扭曲",
+      "ja": "热浪扭曲"
+    },
+    "crtOn": {
+      "zh": "CRT 开机",
+      "ja": "CRT 开机"
+    },
+    "interlace": {
+      "zh": "交错扫描",
+      "ja": "交错扫描"
+    },
+    "loadingBar": {
+      "zh": "加载条",
+      "ja": "加载条"
+    },
+    "dither": {
+      "zh": "抖动",
+      "ja": "抖动"
+    },
+    "odometer": {
+      "zh": "数字滚轮",
+      "ja": "数字滚轮"
+    },
+    "matrixRain": {
+      "zh": "数据雨",
+      "ja": "数据雨"
+    },
+    "hatchFill": {
+      "zh": "斜线→实心",
+      "ja": "斜线→实心"
+    },
+    "brushReveal": {
+      "zh": "笔触扫出",
+      "ja": "笔触扫出"
+    },
+    "inkDrop": {
+      "zh": "墨滴",
+      "ja": "墨滴"
+    },
+    "quarters": {
+      "zh": "四方聚合",
+      "ja": "四方聚合"
+    },
+    "invertBox": {
+      "zh": "反转挖空",
+      "ja": "反转挖空"
+    },
+    "printRegister": {
+      "zh": "套印错位",
+      "ja": "套印错位"
+    },
+    "echoCount": {
+      "zh": "数拍进场",
+      "ja": "数拍进场"
+    },
+    "liquidFill": {
+      "zh": "水位上升",
+      "ja": "水位上升"
+    },
+    "windBlown": {
+      "zh": "乘风而来",
+      "ja": "乘风而来"
+    },
+    "strokeOrder": {
+      "zh": "逐笔书写",
+      "ja": "逐笔书写"
+    },
+    "clockWipe": {
+      "zh": "顺时针",
+      "ja": "顺时针"
+    },
+    "shadowFirst": {
+      "zh": "影子先落",
+      "ja": "影子先落"
+    },
+    "bubbles": {
+      "zh": "泡泡",
+      "ja": "泡泡"
+    },
+    "tokoroten": {
+      "zh": "挤压成条",
+      "ja": "挤压成条"
+    },
+    "hrBlinkCreep": {
+      "zh": "Between Blinks",
+      "ja": "Between Blinks"
+    },
+    "hrJumpScare": {
+      "zh": "Jump Scare",
+      "ja": "Jump Scare"
+    },
+    "hrUneasy": {
+      "zh": "Uneasy Timing",
+      "ja": "Uneasy Timing"
+    },
+    "hrVhold": {
+      "zh": "Vertical Hold",
+      "ja": "Vertical Hold"
+    },
+    "hrMirrorSnap": {
+      "zh": "Mirror Writing",
+      "ja": "Mirror Writing"
+    },
+    "hrManifest": {
+      "zh": "Manifest",
+      "ja": "Manifest"
+    },
+    "hrClawReveal": {
+      "zh": "Claw Marks",
+      "ja": "Claw Marks"
+    },
+    "tyKeyFirst": {
+      "zh": "Key Glyph First",
+      "ja": "Key Glyph First"
+    },
+    "tyLineWipe": {
+      "zh": "Line-by-Line Wipe",
+      "ja": "Line-by-Line Wipe"
+    },
+    "tyZoomOne": {
+      "zh": "One by One Zoom",
+      "ja": "One by One Zoom"
+    },
+    "tyUnderLift": {
+      "zh": "Rise from Underline",
+      "ja": "Rise from Underline"
+    },
+    "tyDotGrow": {
+      "zh": "Dot to Glyph",
+      "ja": "Dot to Glyph"
+    },
+    "tyBracketOpen": {
+      "zh": "Brackets Open",
+      "ja": "Brackets Open"
+    },
+    "tyRetype": {
+      "zh": "Retype",
+      "ja": "Retype"
+    },
+    "tyRubyDrop": {
+      "zh": "From Ruby",
+      "ja": "From Ruby"
+    },
+    "knWordSlam": {
+      "zh": "Word Slam",
+      "ja": "Word Slam"
+    },
+    "knTypeToSlam": {
+      "zh": "Type and Grow",
+      "ja": "Type and Grow"
+    },
+    "knReplaceIn": {
+      "zh": "Swap In",
+      "ja": "Swap In"
+    },
+    "knHingeDrop": {
+      "zh": "Hinge Drop",
+      "ja": "Hinge Drop"
+    },
+    "knLoopIn": {
+      "zh": "Loop In",
+      "ja": "Loop In"
+    },
+    "knPushIn": {
+      "zh": "Push In",
+      "ja": "Push In"
+    },
+    "knInertia": {
+      "zh": "Hard Brake",
+      "ja": "Hard Brake"
+    },
+    "knWordSpin": {
+      "zh": "Word Spin",
+      "ja": "Word Spin"
+    },
+    "knDiveIn": {
+      "zh": "Words From Camera",
+      "ja": "Words From Camera"
+    },
+    "knStretchOut": {
+      "zh": "Tape Stretch",
+      "ja": "Tape Stretch"
     }
   },
   "hold": {
@@ -1192,6 +1936,110 @@ J.TECH_NAMES = {
     "echoTrail": {
       "zh": "连续拖曳轻微残影",
       "ja": "残像を引く"
+    },
+    "glowFlicker": {
+      "zh": "烛火摇曳",
+      "ja": "烛火摇曳"
+    },
+    "windGust": {
+      "zh": "阵风",
+      "ja": "阵风"
+    },
+    "dangle": {
+      "zh": "悬吊",
+      "ja": "悬吊"
+    },
+    "eqBounce": {
+      "zh": "随音量伸缩",
+      "ja": "随音量伸缩"
+    },
+    "flashBox": {
+      "zh": "随拍反转",
+      "ja": "随拍反转"
+    },
+    "glintSweep": {
+      "zh": "光泽扫过",
+      "ja": "光泽扫过"
+    },
+    "flipSwap": {
+      "zh": "偶尔翻面",
+      "ja": "偶尔翻面"
+    },
+    "shadowSway": {
+      "zh": "影子摇晃",
+      "ja": "影子摇晃"
+    },
+    "magnetJiggle": {
+      "zh": "磁力",
+      "ja": "磁力"
+    },
+    "typeRattle": {
+      "zh": "打字震动",
+      "ja": "打字震动"
+    },
+    "focusRack": {
+      "zh": "移焦",
+      "ja": "移焦"
+    },
+    "pluckString": {
+      "zh": "拨弦",
+      "ja": "拨弦"
+    },
+    "hrTwitch": {
+      "zh": "Twitch",
+      "ja": "Twitch"
+    },
+    "hrStare": {
+      "zh": "Staring Glyph",
+      "ja": "Staring Glyph"
+    },
+    "hrLagOne": {
+      "zh": "The Late One",
+      "ja": "The Late One"
+    },
+    "hrFlickerLight": {
+      "zh": "Failing Light",
+      "ja": "Failing Light"
+    },
+    "tyKeyPulse": {
+      "zh": "Key Glyph Pulse",
+      "ja": "Key Glyph Pulse"
+    },
+    "tyReadCursor": {
+      "zh": "Reading Cursor",
+      "ja": "Reading Cursor"
+    },
+    "tyOutlineBlink": {
+      "zh": "Outline Blink",
+      "ja": "Outline Blink"
+    },
+    "tyTrackStep": {
+      "zh": "Tracking Steps",
+      "ja": "Tracking Steps"
+    },
+    "knWordPulse": {
+      "zh": "Word Pulse",
+      "ja": "Word Pulse"
+    },
+    "knCounterRock": {
+      "zh": "Counter Rock",
+      "ja": "Counter Rock"
+    },
+    "knWordRide": {
+      "zh": "Word Surf",
+      "ja": "Word Surf"
+    },
+    "knTickShift": {
+      "zh": "Tick Shift",
+      "ja": "Tick Shift"
+    },
+    "knBeatLean": {
+      "zh": "Beat Lean",
+      "ja": "Beat Lean"
+    },
+    "knGapBreath": {
+      "zh": "Breathing Gaps",
+      "ja": "Breathing Gaps"
     }
   },
   "exit": {
@@ -1382,6 +2230,254 @@ J.TECH_NAMES = {
     "shatterLite": {
       "zh": "四片破碎飞离",
       "ja": "四分割飛散"
+    },
+    "peelOff": {
+      "zh": "撕下贴纸",
+      "ja": "撕下贴纸"
+    },
+    "crumpleOut": {
+      "zh": "揉成纸团丢掉",
+      "ja": "揉成纸团丢掉"
+    },
+    "tearOut": {
+      "zh": "撕掉",
+      "ja": "撕掉"
+    },
+    "scorchOut": {
+      "zh": "烧焦消失",
+      "ja": "烧焦消失"
+    },
+    "overexposeOut": {
+      "zh": "过曝泛白",
+      "ja": "过曝泛白"
+    },
+    "scanOut": {
+      "zh": "扫描线消除",
+      "ja": "扫描线消除"
+    },
+    "stripesOut": {
+      "zh": "条纹消除",
+      "ja": "条纹消除"
+    },
+    "halftoneOut": {
+      "zh": "化为网点",
+      "ja": "化为网点"
+    },
+    "eraserOut": {
+      "zh": "黑板擦擦掉",
+      "ja": "黑板擦擦掉"
+    },
+    "vacuumOut": {
+      "zh": "吸入一点",
+      "ja": "吸入一点"
+    },
+    "sandOut": {
+      "zh": "化沙飞散",
+      "ja": "化沙飞散"
+    },
+    "shredOut": {
+      "zh": "碎纸机",
+      "ja": "碎纸机"
+    },
+    "dominoOut": {
+      "zh": "骨牌倒下",
+      "ja": "骨牌倒下"
+    },
+    "hingeOut": {
+      "zh": "单边脱落",
+      "ja": "单边脱落"
+    },
+    "rocketOff": {
+      "zh": "发射升空",
+      "ja": "发射升空"
+    },
+    "bounceOff": {
+      "zh": "弹跳离开",
+      "ja": "弹跳离开"
+    },
+    "balloonOff": {
+      "zh": "气球飞走",
+      "ja": "气球飞走"
+    },
+    "deflateOut": {
+      "zh": "泄气飞走",
+      "ja": "泄气飞走"
+    },
+    "hazeOut": {
+      "zh": "消失于热浪",
+      "ja": "消失于热浪"
+    },
+    "glassBreak": {
+      "zh": "玻璃碎裂",
+      "ja": "玻璃碎裂"
+    },
+    "zipOut": {
+      "zh": "拉链",
+      "ja": "拉链"
+    },
+    "clapShut": {
+      "zh": "中央闭合",
+      "ja": "中央闭合"
+    },
+    "lampOff": {
+      "zh": "熄灯",
+      "ja": "熄灯"
+    },
+    "slotOut": {
+      "zh": "老虎机转动",
+      "ja": "老虎机转动"
+    },
+    "clockOut": {
+      "zh": "时钟擦除",
+      "ja": "时钟擦除"
+    },
+    "matrixOut": {
+      "zh": "数字雨",
+      "ja": "数字雨"
+    },
+    "tornadoOut": {
+      "zh": "龙卷风",
+      "ja": "龙卷风"
+    },
+    "rollUpOut": {
+      "zh": "卷起",
+      "ja": "卷起"
+    },
+    "snakeOut": {
+      "zh": "排队离开",
+      "ja": "排队离开"
+    },
+    "flutterOut": {
+      "zh": "飘落",
+      "ja": "飘落"
+    },
+    "rollOff": {
+      "zh": "滚走",
+      "ja": "滚走"
+    },
+    "fanClose": {
+      "zh": "收起扇子",
+      "ja": "收起扇子"
+    },
+    "rgbSplitOut": {
+      "zh": "分色",
+      "ja": "分色"
+    },
+    "shockOut": {
+      "zh": "冲击波",
+      "ja": "冲击波"
+    },
+    "floodOut": {
+      "zh": "淹没",
+      "ja": "淹没"
+    },
+    "slashOut": {
+      "zh": "一刀两断",
+      "ja": "一刀两断"
+    },
+    "mosaicOut": {
+      "zh": "马赛克",
+      "ja": "马赛克"
+    },
+    "scribbleOut": {
+      "zh": "乱涂抹消",
+      "ja": "乱涂抹消"
+    },
+    "candleOut": {
+      "zh": "吹熄",
+      "ja": "吹熄"
+    },
+    "hrPulledDown": {
+      "zh": "Pulled Under",
+      "ja": "Pulled Under"
+    },
+    "hrLookBack": {
+      "zh": "One Remains",
+      "ja": "One Remains"
+    },
+    "hrTurnAway": {
+      "zh": "Turn Away",
+      "ja": "Turn Away"
+    },
+    "hrShiver": {
+      "zh": "Shiver Out",
+      "ja": "Shiver Out"
+    },
+    "hrSwallow": {
+      "zh": "Swallowed",
+      "ja": "Swallowed"
+    },
+    "hrFlickerDie": {
+      "zh": "Dying Flicker",
+      "ja": "Dying Flicker"
+    },
+    "hrDrain": {
+      "zh": "Drain",
+      "ja": "Drain"
+    },
+    "tyStrike": {
+      "zh": "Strike Out",
+      "ja": "Strike Out"
+    },
+    "tyToDot": {
+      "zh": "Back to Dots",
+      "ja": "Back to Dots"
+    },
+    "tyLineFeed": {
+      "zh": "Line Feed",
+      "ja": "Line Feed"
+    },
+    "tyBracketClose": {
+      "zh": "Brackets Close",
+      "ja": "Brackets Close"
+    },
+    "tyToIndex": {
+      "zh": "Turn to Numbers",
+      "ja": "Turn to Numbers"
+    },
+    "tyKeyLast": {
+      "zh": "Key Glyph Last",
+      "ja": "Key Glyph Last"
+    },
+    "tyUnderSink": {
+      "zh": "Sink into Underline",
+      "ja": "Sink into Underline"
+    },
+    "tyFoldVert": {
+      "zh": "Fold to Vertical",
+      "ja": "Fold to Vertical"
+    },
+    "knWordKick": {
+      "zh": "Word Kick",
+      "ja": "Word Kick"
+    },
+    "knPushOut": {
+      "zh": "Push Out",
+      "ja": "Push Out"
+    },
+    "knDiveGlyph": {
+      "zh": "Dive Into Letter",
+      "ja": "Dive Into Letter"
+    },
+    "knLaunch": {
+      "zh": "Launch",
+      "ja": "Launch"
+    },
+    "knWordBlink": {
+      "zh": "Words Blink Out",
+      "ja": "Words Blink Out"
+    },
+    "knCloseGap": {
+      "zh": "Close the Gaps",
+      "ja": "Close the Gaps"
+    },
+    "knJumpCutOut": {
+      "zh": "Jump Cut",
+      "ja": "Jump Cut"
+    },
+    "knStackAway": {
+      "zh": "Stack and Drop",
+      "ja": "Stack and Drop"
     }
   },
   "decor": {
@@ -1624,6 +2720,286 @@ J.TECH_NAMES = {
     "seal": {
       "zh": "篆刻朱红小印章",
       "ja": "落款"
+    },
+    "kamon": {
+      "zh": "家纹",
+      "ja": "家纹"
+    },
+    "seigaiha": {
+      "zh": "青海波",
+      "ja": "青海波"
+    },
+    "asanoha": {
+      "zh": "麻叶纹",
+      "ja": "麻叶纹"
+    },
+    "hanabi": {
+      "zh": "烟火",
+      "ja": "烟火"
+    },
+    "chochin": {
+      "zh": "灯笼",
+      "ja": "灯笼"
+    },
+    "shimenawa": {
+      "zh": "注连绳",
+      "ja": "注连绳"
+    },
+    "sensu": {
+      "zh": "扇子",
+      "ja": "扇子"
+    },
+    "tsukiKumo": {
+      "zh": "云中月",
+      "ja": "云中月"
+    },
+    "momiji": {
+      "zh": "枫叶",
+      "ja": "枫叶"
+    },
+    "namiGashira": {
+      "zh": "浪头",
+      "ja": "浪头"
+    },
+    "kasumi": {
+      "zh": "霞",
+      "ja": "霞"
+    },
+    "hexGrid": {
+      "zh": "六角网格",
+      "ja": "六角网格"
+    },
+    "spectrumRing": {
+      "zh": "环形频谱",
+      "ja": "环形频谱"
+    },
+    "dataColumns": {
+      "zh": "数据列",
+      "ja": "数据列"
+    },
+    "spinner": {
+      "zh": "加载中",
+      "ja": "加载中"
+    },
+    "headingTape": {
+      "zh": "方位刻度",
+      "ja": "方位刻度"
+    },
+    "glyphLock": {
+      "zh": "文字锁定",
+      "ja": "文字锁定"
+    },
+    "atomOrbit": {
+      "zh": "原子轨道",
+      "ja": "原子轨道"
+    },
+    "sonarArcs": {
+      "zh": "声波",
+      "ja": "声波"
+    },
+    "circuit": {
+      "zh": "电路",
+      "ja": "电路"
+    },
+    "swatches": {
+      "zh": "色票",
+      "ja": "色票"
+    },
+    "ruledLines": {
+      "zh": "横线笔记",
+      "ja": "横线笔记"
+    },
+    "registration": {
+      "zh": "套准标记",
+      "ja": "套准标记"
+    },
+    "punchHoles": {
+      "zh": "打孔",
+      "ja": "打孔"
+    },
+    "staple": {
+      "zh": "钉书针",
+      "ja": "钉书针"
+    },
+    "paperClip": {
+      "zh": "回纹针",
+      "ja": "回纹针"
+    },
+    "indexTabs": {
+      "zh": "索引标签",
+      "ja": "索引标签"
+    },
+    "vines": {
+      "zh": "藤蔓",
+      "ja": "藤蔓"
+    },
+    "cloudPuffs": {
+      "zh": "云朵",
+      "ja": "云朵"
+    },
+    "starField": {
+      "zh": "星空",
+      "ja": "星空"
+    },
+    "moonPhases": {
+      "zh": "月相",
+      "ja": "月相"
+    },
+    "sunRays": {
+      "zh": "阳光",
+      "ja": "阳光"
+    },
+    "rainRipples": {
+      "zh": "雨滴涟漪",
+      "ja": "雨滴涟漪"
+    },
+    "bubbles": {
+      "zh": "肥皂泡",
+      "ja": "肥皂泡"
+    },
+    "smoke": {
+      "zh": "烟",
+      "ja": "烟"
+    },
+    "dandelion": {
+      "zh": "蒲公英",
+      "ja": "蒲公英"
+    },
+    "fireflies": {
+      "zh": "萤火虫",
+      "ja": "萤火虫"
+    },
+    "memphis": {
+      "zh": "孟菲斯",
+      "ja": "孟菲斯"
+    },
+    "zigzagRibbon": {
+      "zh": "锯齿缎带",
+      "ja": "锯齿缎带"
+    },
+    "polkaPatch": {
+      "zh": "圆点",
+      "ja": "圆点"
+    },
+    "stripeCircle": {
+      "zh": "条纹圆",
+      "ja": "条纹圆"
+    },
+    "decoCorners": {
+      "zh": "装饰角",
+      "ja": "装饰角"
+    },
+    "halfCircles": {
+      "zh": "半圆堆叠",
+      "ja": "半圆堆叠"
+    },
+    "loopArrows": {
+      "zh": "循环箭头",
+      "ja": "循环箭头"
+    },
+    "starburst": {
+      "zh": "星芒",
+      "ja": "星芒"
+    },
+    "tally": {
+      "zh": "画正字",
+      "ja": "画正字"
+    },
+    "cursorClick": {
+      "zh": "光标",
+      "ja": "光标"
+    },
+    "windowChrome": {
+      "zh": "窗口",
+      "ja": "窗口"
+    },
+    "progressBar": {
+      "zh": "进度条",
+      "ja": "进度条"
+    },
+    "toggleSwitch": {
+      "zh": "切换开关",
+      "ja": "切换开关"
+    },
+    "notifBell": {
+      "zh": "通知",
+      "ja": "通知"
+    },
+    "likeCounter": {
+      "zh": "按赞数",
+      "ja": "按赞数"
+    },
+    "mediaControls": {
+      "zh": "播放按钮",
+      "ja": "播放按钮"
+    },
+    "volumeBars": {
+      "zh": "音量",
+      "ja": "音量"
+    },
+    "musicNotes": {
+      "zh": "音符",
+      "ja": "音符"
+    },
+    "hrScratches": {
+      "zh": "Claw Scratches",
+      "ja": "Claw Scratches"
+    },
+    "hrSigil": {
+      "zh": "Sigil",
+      "ja": "Sigil"
+    },
+    "hrWatchEye": {
+      "zh": "Watching Eye",
+      "ja": "Watching Eye"
+    },
+    "hrStaticPatch": {
+      "zh": "Static Patches",
+      "ja": "Static Patches"
+    },
+    "hrDustBeam": {
+      "zh": "Dusty Light Beam",
+      "ja": "Dusty Light Beam"
+    },
+    "hrDrips": {
+      "zh": "Ink Drips",
+      "ja": "Ink Drips"
+    },
+    "hrCracks": {
+      "zh": "Cracks",
+      "ja": "Cracks"
+    },
+    "tyColophon": {
+      "zh": "Colophon",
+      "ja": "Colophon"
+    },
+    "tyRunningHead": {
+      "zh": "Running Head & Folio",
+      "ja": "Running Head & Folio"
+    },
+    "tyGlyphBody": {
+      "zh": "Glyph Body Lines",
+      "ja": "Glyph Body Lines"
+    },
+    "tyTextRule": {
+      "zh": "Text Rule",
+      "ja": "Text Rule"
+    },
+    "tyTypeScale": {
+      "zh": "Type Scale",
+      "ja": "Type Scale"
+    },
+    "tyBigPunct": {
+      "zh": "Big Quote Marks",
+      "ja": "Big Quote Marks"
+    },
+    "knSpeedTrail": {
+      "zh": "Trailing Speed Lines",
+      "ja": "Trailing Speed Lines"
+    },
+    "knWordTicks": {
+      "zh": "Word Counter",
+      "ja": "Word Counter"
     }
   },
   "treat": {
@@ -1726,6 +3102,154 @@ J.TECH_NAMES = {
     "emphasisDots": {
       "zh": "文字着重着重号",
       "ja": "傍点"
+    },
+    "neonOutline": {
+      "zh": "霓虹灯管",
+      "ja": "霓虹灯管"
+    },
+    "chrome": {
+      "zh": "镀铬",
+      "ja": "镀铬"
+    },
+    "rainbow": {
+      "zh": "彩虹色",
+      "ja": "彩虹色"
+    },
+    "glitchSplit": {
+      "zh": "色版错位",
+      "ja": "色版错位"
+    },
+    "shadowStack": {
+      "zh": "多重阴影",
+      "ja": "多重阴影"
+    },
+    "stencilGap": {
+      "zh": "镂空字",
+      "ja": "镂空字"
+    },
+    "waterline": {
+      "zh": "水位",
+      "ja": "水位"
+    },
+    "karaoke": {
+      "zh": "卡拉 OK",
+      "ja": "卡拉 OK"
+    },
+    "sizeWave": {
+      "zh": "大小节奏",
+      "ja": "大小节奏"
+    },
+    "rotateAlt": {
+      "zh": "摇摆字",
+      "ja": "摇摆字"
+    },
+    "baselineShift": {
+      "zh": "高低错落",
+      "ja": "高低错落"
+    },
+    "fauxBold": {
+      "zh": "超粗",
+      "ja": "超粗"
+    },
+    "circled": {
+      "zh": "圆圈字",
+      "ja": "圆圈字"
+    },
+    "bracketsQuote": {
+      "zh": "引号",
+      "ja": "引号"
+    },
+    "reflection": {
+      "zh": "倒影",
+      "ja": "倒影"
+    },
+    "inline": {
+      "zh": "内框线",
+      "ja": "内框线"
+    },
+    "sticker": {
+      "zh": "贴纸描边",
+      "ja": "贴纸描边"
+    },
+    "gradientSweep": {
+      "zh": "光泽扫过",
+      "ja": "光泽扫过"
+    },
+    "kerningWide": {
+      "zh": "宽字距",
+      "ja": "宽字距"
+    },
+    "monoGrid": {
+      "zh": "稿纸风",
+      "ja": "稿纸风"
+    },
+    "outlineOffset": {
+      "zh": "错位空心字",
+      "ja": "错位空心字"
+    },
+    "toneShadow": {
+      "zh": "网点阴影",
+      "ja": "网点阴影"
+    },
+    "fadeChars": {
+      "zh": "余韵",
+      "ja": "余韵"
+    },
+    "cutShift": {
+      "zh": "切割错位",
+      "ja": "切割错位"
+    },
+    "focusPull": {
+      "zh": "模糊移焦",
+      "ja": "模糊移焦"
+    },
+    "spotChar": {
+      "zh": "单字标记",
+      "ja": "单字标记"
+    },
+    "ransom": {
+      "zh": "剪贴字",
+      "ja": "剪贴字"
+    },
+    "hrInkBleed": {
+      "zh": "Bleeding Ink",
+      "ja": "Bleeding Ink"
+    },
+    "hrEroded": {
+      "zh": "Eroded",
+      "ja": "Eroded"
+    },
+    "hrRedact": {
+      "zh": "Redacted",
+      "ja": "Redacted"
+    },
+    "hrDoubleExp": {
+      "zh": "Double Exposure",
+      "ja": "Double Exposure"
+    },
+    "tyHollowKey": {
+      "zh": "Hollow Key Glyph",
+      "ja": "Hollow Key Glyph"
+    },
+    "tyHeadRules": {
+      "zh": "Head & Foot Rules",
+      "ja": "Head & Foot Rules"
+    },
+    "tyHeadBig": {
+      "zh": "Large Initial",
+      "ja": "Large Initial"
+    },
+    "tyIndexSup": {
+      "zh": "Glyph Numbers",
+      "ja": "Glyph Numbers"
+    },
+    "knWordScale": {
+      "zh": "Big and Small Words",
+      "ja": "Big and Small Words"
+    },
+    "knWordPlate": {
+      "zh": "Word Knockout",
+      "ja": "Word Knockout"
     }
   },
   "bg": {
@@ -1832,6 +3356,170 @@ J.TECH_NAMES = {
     "rettouStreetDecor": {
       "zh": "列岛街头装潢",
       "ja": "劣等街頭装飾"
+    },
+    "auroraRibbons": {
+      "zh": "极光",
+      "ja": "极光"
+    },
+    "meshBlobs": {
+      "zh": "网格渐变",
+      "ja": "网格渐变"
+    },
+    "duotoneSweep": {
+      "zh": "双色扫动",
+      "ja": "双色扫动"
+    },
+    "horizonGlow": {
+      "zh": "行星边缘",
+      "ja": "行星边缘"
+    },
+    "seigaiha": {
+      "zh": "青海波",
+      "ja": "青海波"
+    },
+    "asanoha": {
+      "zh": "麻叶纹",
+      "ja": "麻叶纹"
+    },
+    "houndstooth": {
+      "zh": "千鸟格",
+      "ja": "千鸟格"
+    },
+    "herringbone": {
+      "zh": "人字纹",
+      "ja": "人字纹"
+    },
+    "argyle": {
+      "zh": "菱格纹",
+      "ja": "菱格纹"
+    },
+    "tartan": {
+      "zh": "苏格兰格纹",
+      "ja": "苏格兰格纹"
+    },
+    "chevron": {
+      "zh": "V 形纹",
+      "ja": "V 形纹"
+    },
+    "isoCubes": {
+      "zh": "立方体",
+      "ja": "立方体"
+    },
+    "hexGrid": {
+      "zh": "六角网格",
+      "ja": "六角网格"
+    },
+    "triTess": {
+      "zh": "三角马赛克",
+      "ja": "三角马赛克"
+    },
+    "moire": {
+      "zh": "摩尔纹",
+      "ja": "摩尔纹"
+    },
+    "squareTunnel": {
+      "zh": "方形隧道",
+      "ja": "方形隧道"
+    },
+    "spiralArms": {
+      "zh": "漩涡",
+      "ja": "漩涡"
+    },
+    "topoLines": {
+      "zh": "等高线",
+      "ja": "等高线"
+    },
+    "ridgePlot": {
+      "zh": "山脊线图",
+      "ja": "山脊线图"
+    },
+    "starfield": {
+      "zh": "星空",
+      "ja": "星空"
+    },
+    "nightMoon": {
+      "zh": "月夜",
+      "ja": "月夜"
+    },
+    "skyline": {
+      "zh": "街景",
+      "ja": "街景"
+    },
+    "sunsetSun": {
+      "zh": "夕阳",
+      "ja": "夕阳"
+    },
+    "oceanWaves": {
+      "zh": "海浪",
+      "ja": "海浪"
+    },
+    "rainWindow": {
+      "zh": "雨窗",
+      "ja": "雨窗"
+    },
+    "snowLayers": {
+      "zh": "雪",
+      "ja": "雪"
+    },
+    "fireworks": {
+      "zh": "烟火",
+      "ja": "烟火"
+    },
+    "cloudLayers": {
+      "zh": "云",
+      "ja": "云"
+    },
+    "mountains": {
+      "zh": "山峦",
+      "ja": "山峦"
+    },
+    "filmStrip": {
+      "zh": "胶片",
+      "ja": "胶片"
+    },
+    "vhsBand": {
+      "zh": "VHS 噪点",
+      "ja": "VHS 噪点"
+    },
+    "tornPaper": {
+      "zh": "撕纸",
+      "ja": "撕纸"
+    },
+    "godRays": {
+      "zh": "光芒",
+      "ja": "光芒"
+    },
+    "vignettePulse": {
+      "zh": "彩色暗角",
+      "ja": "彩色暗角"
+    },
+    "kaleidoscope": {
+      "zh": "万花筒",
+      "ja": "万花筒"
+    },
+    "marble": {
+      "zh": "大理石",
+      "ja": "大理石"
+    },
+    "paperCut": {
+      "zh": "剪纸",
+      "ja": "剪纸"
+    },
+    "hrFailingLamp": {
+      "zh": "Failing Lamp",
+      "ja": "Failing Lamp"
+    },
+    "hrCorridor": {
+      "zh": "Dark Corridor",
+      "ja": "Dark Corridor"
+    },
+    "hrMold": {
+      "zh": "Spreading Stains",
+      "ja": "Spreading Stains"
+    },
+    "hrDeadTrees": {
+      "zh": "Dead Forest",
+      "ja": "Dead Forest"
     }
   },
   "cam": {
@@ -1898,6 +3586,86 @@ J.TECH_NAMES = {
     "stepZoom": {
       "zh": "阶梯式三段顿挫推焦",
       "ja": "段階ズーム"
+    },
+    "orbitDrift": {
+      "zh": "环绕",
+      "ja": "环绕"
+    },
+    "barrelRoll": {
+      "zh": "桶滚",
+      "ja": "桶滚"
+    },
+    "pendulumSway": {
+      "zh": "钟摆",
+      "ja": "钟摆"
+    },
+    "focusIn": {
+      "zh": "对焦",
+      "ja": "对焦"
+    },
+    "rackFocus": {
+      "zh": "失焦",
+      "ja": "失焦"
+    },
+    "earthquake": {
+      "zh": "地震",
+      "ja": "地震"
+    },
+    "floatNoise": {
+      "zh": "漂浮",
+      "ja": "漂浮"
+    },
+    "vertigo": {
+      "zh": "晕眩变焦",
+      "ja": "晕眩变焦"
+    },
+    "tiltDown": {
+      "zh": "镜头下摇",
+      "ja": "镜头下摇"
+    },
+    "spiralIn": {
+      "zh": "漩涡变焦",
+      "ja": "漩涡变焦"
+    },
+    "snapPan": {
+      "zh": "快速横摇",
+      "ja": "快速横摇"
+    },
+    "jelly": {
+      "zh": "果冻晃动",
+      "ja": "果冻晃动"
+    },
+    "hrNervous": {
+      "zh": "Frightened Handheld",
+      "ja": "Frightened Handheld"
+    },
+    "hrDutchSnap": {
+      "zh": "Sudden Tilt",
+      "ja": "Sudden Tilt"
+    },
+    "knReadPan": {
+      "zh": "Reading Pan",
+      "ja": "Reading Pan"
+    },
+    "knTiltKick": {
+      "zh": "Tilt Kick",
+      "ja": "Tilt Kick"
+    },
+    "knCardFlip": {
+      "zh": "Card Flip",
+      "ja": "Card Flip"
+    },
+    "knShearKick": {
+      "zh": "Shear Kick",
+      "ja": "Shear Kick"
+    },
+    "knJumpCut": {
+      "zh": "Jump Cut",
+      "ja": "Jump Cut"
+    },
+    "knRushIn": {
+      "zh": "Rush In",
+      "ja": "Rush In"
     }
   },
   "fx": {
@@ -2028,9 +3796,269 @@ J.TECH_NAMES = {
     "splitSlide": {
       "zh": "上下对半错开平移",
       "ja": "上下スライド"
+    },
+    "radialChroma": {
+      "zh": "放射色差",
+      "ja": "放射色差"
+    },
+    "bloomFlash": {
+      "zh": "光晕",
+      "ja": "光晕"
+    },
+    "bulge": {
+      "zh": "鱼眼",
+      "ja": "鱼眼"
+    },
+    "pixelSort": {
+      "zh": "像素排序",
+      "ja": "像素排序"
+    },
+    "interlace": {
+      "zh": "交错扫描",
+      "ja": "交错扫描"
+    },
+    "macroBlock": {
+      "zh": "区块噪点",
+      "ja": "区块噪点"
+    },
+    "halftone": {
+      "zh": "网点",
+      "ja": "网点"
+    },
+    "duotone": {
+      "zh": "双色调",
+      "ja": "双色调"
+    },
+    "ditherBit": {
+      "zh": "1 位抖动",
+      "ja": "1 位抖动"
+    },
+    "rotateSnap": {
+      "zh": "角度急转",
+      "ja": "角度急转"
+    },
+    "echoFrames": {
+      "zh": "残影回声",
+      "ja": "残影回声"
+    },
+    "kaleido": {
+      "zh": "万花筒",
+      "ja": "万花筒"
+    },
+    "bandInvert": {
+      "zh": "带状反转",
+      "ja": "带状反转"
+    },
+    "lightRays": {
+      "zh": "光芒",
+      "ja": "光芒"
+    },
+    "anamorphic": {
+      "zh": "横向光斑",
+      "ja": "横向光斑"
+    },
+    "heartbeat": {
+      "zh": "心跳",
+      "ja": "心跳"
+    },
+    "tvStatic": {
+      "zh": "雪花噪点",
+      "ja": "雪花噪点"
+    },
+    "dustScratches": {
+      "zh": "胶片划痕",
+      "ja": "胶片划痕"
+    },
+    "filmAdvance": {
+      "zh": "胶片滚动",
+      "ja": "胶片滚动"
+    },
+    "perspectiveTilt": {
+      "zh": "透视摇晃",
+      "ja": "透视摇晃"
+    },
+    "ripple": {
+      "zh": "涟漪",
+      "ja": "涟漪"
+    },
+    "focusLines": {
+      "zh": "集中线",
+      "ja": "集中线"
+    },
+    "speedLines": {
+      "zh": "速度线",
+      "ja": "速度线"
+    },
+    "starGlint": {
+      "zh": "星芒闪光",
+      "ja": "星芒闪光"
+    },
+    "colorBars": {
+      "zh": "彩条",
+      "ja": "彩条"
+    },
+    "zoomStutter": {
+      "zh": "连续缩放",
+      "ja": "连续缩放"
+    },
+    "negativeRing": {
+      "zh": "反转圆环",
+      "ja": "反转圆环"
+    },
+    "edgeDetect": {
+      "zh": "边缘侦测",
+      "ja": "边缘侦测"
+    },
+    "shatter": {
+      "zh": "玻璃碎裂",
+      "ja": "玻璃碎裂"
+    },
+    "defocus": {
+      "zh": "失焦",
+      "ja": "失焦"
+    },
+    "snapshot": {
+      "zh": "快门",
+      "ja": "快门"
+    },
+    "squash": {
+      "zh": "伸缩",
+      "ja": "伸缩"
+    },
+    "scanBar": {
+      "zh": "扫描",
+      "ja": "扫描"
+    },
+    "loopScroll": {
+      "zh": "横向循环",
+      "ja": "横向循环"
+    },
+    "hrSubliminal": {
+      "zh": "Subliminal",
+      "ja": "Subliminal"
+    },
+    "hrSignalLoss": {
+      "zh": "Signal Loss",
+      "ja": "Signal Loss"
+    },
+    "hrPassingShadow": {
+      "zh": "Passing Shadow",
+      "ja": "Passing Shadow"
+    }
+  },
+  "trans": {
+    "wipe": {
+      "zh": "边缘擦除",
+      "ja": "边缘擦除"
+    },
+    "diagonalWipe": {
+      "zh": "斜带擦除",
+      "ja": "斜带擦除"
+    },
+    "clockWipe": {
+      "zh": "时钟擦除",
+      "ja": "时钟擦除"
+    },
+    "irisOpen": {
+      "zh": "光圈开启",
+      "ja": "光圈开启"
+    },
+    "pushSlide": {
+      "zh": "推移",
+      "ja": "推移"
+    },
+    "cover": {
+      "zh": "覆盖",
+      "ja": "覆盖"
+    },
+    "uncover": {
+      "zh": "揭开",
+      "ja": "揭开"
+    },
+    "zoomThrough": {
+      "zh": "穿越缩放",
+      "ja": "穿越缩放"
+    },
+    "doorsOpen": {
+      "zh": "对开门",
+      "ja": "对开门"
+    },
+    "blinds": {
+      "zh": "百叶窗转场",
+      "ja": "百叶窗转场"
+    },
+    "checker": {
+      "zh": "棋盘格转场",
+      "ja": "棋盘格转场"
+    },
+    "blockDissolve": {
+      "zh": "方块崩解",
+      "ja": "方块崩解"
+    },
+    "whipPan": {
+      "zh": "急甩横摇",
+      "ja": "急甩横摇"
+    },
+    "spinOut": {
+      "zh": "旋转转出",
+      "ja": "旋转转出"
+    },
+    "inkBlob": {
+      "zh": "墨渍",
+      "ja": "墨渍"
+    },
+    "shatterTiles": {
+      "zh": "磁砖崩落",
+      "ja": "磁砖崩落"
+    },
+    "sliceShift": {
+      "zh": "长条错位",
+      "ja": "长条错位"
+    },
+    "cubeTurn": {
+      "zh": "立方体",
+      "ja": "立方体"
+    },
+    "flashCross": {
+      "zh": "闪光转场",
+      "ja": "闪光转场"
+    },
+    "pixelate": {
+      "zh": "马赛克转场",
+      "ja": "马赛克转场"
+    },
+    "hrStaticCut": {
+      "zh": "Static Cut",
+      "ja": "Static Cut"
+    },
+    "hrBlink": {
+      "zh": "Blink",
+      "ja": "Blink"
+    },
+    "tyRuleWipe": {
+      "zh": "Ruled Line Wipe",
+      "ja": "Ruled Line Wipe"
+    },
+    "tyGridCells": {
+      "zh": "Grid Cell Fill",
+      "ja": "Grid Cell Fill"
+    },
+    "knCornerSwing": {
+      "zh": "Corner Swing",
+      "ja": "Corner Swing"
+    },
+    "knStutterCut": {
+      "zh": "Stutter Cut",
+      "ja": "Stutter Cut"
+    },
+    "knStripSlam": {
+      "zh": "Strip Slam",
+      "ja": "Strip Slam"
     }
   }
 };
+
+
 
 J.techName = (group, key) => {
   if (!key) return '';
